@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电子测量技术 期末复习笔记</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --text-secondary: #5a6c7d;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --purple: #7c3aed;
+    --code-bg: #f1f5f9;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+  }
+  .container { max-width: 1050px; margin: 0 auto; padding: 20px 20px 20px 20px; }
+
+  /* === SIDEBAR === */
+  .sidebar {
+    position: fixed; top: 0; left: 0; width: 260px; height: 100vh;
+    background: #1e293b; color: #cbd5e1; z-index: 100;
+    overflow-y: auto; overflow-x: hidden;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+    padding-bottom: 40px;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: #475569; border-radius: 2px; }
+  .sidebar-header {
+    position: sticky; top: 0; z-index: 2;
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    padding: 20px 18px; text-align: center;
+  }
+  .sidebar-header h3 { color: #fff; font-size: 1em; margin: 0; }
+  .sidebar-header small { color: #93c5fd; font-size: 0.75em; }
+  .sidebar-nav { padding: 8px 0; }
+  .sidebar-nav a {
+    display: flex; align-items: center; gap: 8px; padding: 7px 18px;
+    color: #94a3b8; text-decoration: none; font-size: 0.85em;
+    border-left: 3px solid transparent; transition: all 0.15s;
+  }
+  .sidebar-nav a:hover { color: #e2e8f0; background: rgba(255,255,255,0.05); border-left-color: #475569; }
+  .sidebar-nav a.active { color: #fff; background: rgba(37,99,235,0.2); border-left-color: #3b82f6; font-weight: 600; }
+  .sidebar-nav a .num { display: inline-block; width: 20px; text-align: center; font-size: 0.75em;
+    background: #334155; color: #94a3b8; border-radius: 3px; padding: 1px 0; flex-shrink: 0; }
+  .sidebar-nav a.active .num { background: #2563eb; color: #fff; }
+  .sidebar-nav .sub { padding-left: 36px; font-size: 0.8em; }
+  .sidebar-nav .sub::before { content: '▸ '; font-size: 0.7em; opacity: 0.6; }
+  .sidebar-nav .divider { height: 1px; background: #334155; margin: 8px 18px; }
+
+  /* === SIDEBAR TOGGLE (mobile) === */
+  .sidebar-toggle {
+    display: none; position: fixed; top: 12px; left: 12px; z-index: 200;
+    width: 38px; height: 38px; border-radius: 8px; border: none;
+    background: #1e293b; color: #fff; font-size: 1.3em; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 99; }
+
+  /* === MAIN LAYOUT === */
+  .main-wrap { margin-left: 260px; min-width: 0; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-toggle { display: flex; align-items: center; justify-content: center; }
+    .sidebar-overlay.show { display: block; }
+    .main-wrap { margin-left: 0; }
+    .container { padding: 20px 12px; }
+    .header { padding: 24px 20px; }
+    .header h1 { font-size: 1.5em; }
+    .section { padding: 20px 18px; }
+  }
+  @media (min-width: 901px) {
+    .sidebar { transform: translateX(0) !important; }
+    .sidebar-overlay { display: none !important; }
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    color: #fff; padding: 40px 48px; border-radius: 12px; margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.25);
+  }
+  .header h1 { font-size: 2.2em; margin-bottom: 8px; }
+  .header .meta { opacity: 0.85; font-size: 0.95em; }
+
+<!-- old TOC CSS removed -->
+
+  /* Section */
+  .section {
+    background: var(--card-bg); border-radius: var(--radius); padding: 32px 36px;
+    margin-bottom: 24px; box-shadow: var(--shadow); border: 1px solid var(--border);
+  }
+  .section h2 {
+    font-size: 1.6em; color: #1e3a5f; padding-bottom: 12px;
+    border-bottom: 3px solid var(--accent); margin-bottom: 20px;
+  }
+  .section h3 { font-size: 1.2em; color: var(--accent); margin: 24px 0 10px; }
+  .section h4 { font-size: 1.05em; color: #334155; margin: 16px 0 8px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 0.93em; }
+  th { background: #f1f5f9; text-align: left; padding: 10px 14px; font-weight: 600; border-bottom: 2px solid var(--border); }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: #f8fafc; }
+
+  /* Formula block */
+  .formula {
+    background: var(--code-bg); border-left: 3px solid var(--accent);
+    padding: 8px 16px; margin: 8px 0; font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.05em; border-radius: 0 4px 4px 0;
+  }
+
+  /* Callout boxes */
+  .callout {
+    border-radius: var(--radius); padding: 16px 20px; margin: 14px 0;
+    border-left: 4px solid;
+  }
+  .callout-tip    { background: #ecfdf5; border-color: var(--success); }
+  .callout-warn   { background: #fffbeb; border-color: var(--warning); }
+  .callout-info   { background: var(--accent-light); border-color: var(--accent); }
+  .callout-danger { background: #fef2f2; border-color: var(--danger); }
+  .callout b { display: block; margin-bottom: 4px; }
+
+  /* Analogy card */
+  .analogy {
+    background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+    border: 1px solid #d8b4fe; border-radius: var(--radius);
+    padding: 18px 22px; margin: 14px 0;
+  }
+  .analogy .icon { font-size: 1.4em; margin-right: 6px; }
+  .analogy .title { font-weight: 700; color: var(--purple); margin-bottom: 6px; font-size: 1.05em; }
+  .analogy p { margin: 0; }
+
+  /* Problem walkthrough */
+  .problem {
+    background: #fff7ed; border: 1px solid #fdba74; border-radius: var(--radius);
+    padding: 20px 24px; margin: 16px 0;
+  }
+  .problem .p-title { font-weight: 700; color: #c2410c; font-size: 1.05em; margin-bottom: 8px; }
+  .problem .p-desc { margin-bottom: 10px; color: #5a6c7d; font-size: 0.93em; }
+  .problem .step { margin: 8px 0; padding-left: 12px; border-left: 2px solid #fdba74; }
+  .problem .step b { color: #9a3412; }
+
+  /* Knowledge tags */
+  .k-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .k-tag {
+    display: inline-block; background: #dbeafe; color: #1e40af;
+    padding: 2px 10px; border-radius: 10px; font-size: 0.8em; font-weight: 600;
+  }
+  .k-hint {
+    background: #fef9c3; border-left: 3px solid #eab308; border-radius: 0 4px 4px 0;
+    padding: 6px 12px; font-size: 0.88em; color: #854d0e; margin-bottom: 8px;
+  }
+  .k-hint::before { content: '💡 '; }
+
+  /* Collapsible details */
+  .problem details { margin-top: 8px; }
+  .problem details > summary {
+    cursor: pointer; user-select: none; padding: 8px 14px;
+    background: #f97316; color: #fff; border-radius: 6px;
+    font-weight: 700; font-size: 0.92em; display: inline-block;
+    transition: background 0.15s;
+    list-style: none;
+  }
+  .problem details > summary::-webkit-details-marker { display: none; }
+  .problem details > summary::after { content: ' ▸ 展开解答'; }
+  .problem details[open] > summary { background: #ea580c; }
+  .problem details[open] > summary::after { content: ' ▾ 收起解答'; }
+  .problem details > summary:hover { background: #ea580c; }
+  .problem details .steps-wrap { margin-top: 10px; }
+
+  /* Highlight boxes */
+  .key-point {
+    display: inline-block; background: #fef3c7; color: #92400e;
+    padding: 2px 8px; border-radius: 3px; font-weight: 600; font-size: 0.9em;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .section { padding: 20px 18px; }
+    .header { padding: 24px 20px; }
+    .header h1 { font-size: 1.5em; }
+  }
+
+  .footer { text-align: center; color: #94a3b8; padding: 30px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ==================== HEADER ==================== -->
+<!-- ==================== SIDEBAR ==================== -->
+<button class="sidebar-toggle" onclick="toggleSidebar()" title="目录">☰</button>
+<div class="sidebar-overlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h3>📐 电子测量技术</h3>
+    <small>期末复习笔记</small>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#s0"><span class="num">0</span>绪论</a>
+    <a href="#s1"><span class="num">1</span>测量误差与不确定度</a>
+    <a href="#s1-hw" class="sub">作业精讲</a>
+    <div class="divider"></div>
+    <a href="#s2"><span class="num">2</span>电压测量技术</a>
+    <a href="#s2-hw" class="sub">作业精讲</a>
+    <div class="divider"></div>
+    <a href="#s3"><span class="num">3</span>时间和频率的测量</a>
+    <a href="#s3-hw" class="sub">作业精讲</a>
+    <div class="divider"></div>
+    <a href="#s4"><span class="num">4</span>示波测量技术</a>
+    <a href="#s4-hw" class="sub">作业精讲</a>
+    <div class="divider"></div>
+    <a href="#s5"><span class="num">5</span>频域测量技术</a>
+    <div class="divider"></div>
+    <a href="#s7"><span class="num">7</span>自动测试系统 &amp; LabVIEW</a>
+    <div class="divider"></div>
+    <a href="#formula">📋 公式速查</a>
+    <a href="#tips">💯 考试技巧</a>
+  </nav>
+</aside>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<div class="main-wrap">
+
+<div class="header">
+  <h1>📐 电子测量技术 期末复习笔记</h1>
+  <p class="meta">考试范围：绪论 + 第1~5章 + 第7章（含10分LabVIEW）<br>
+  题型：填空题 · 选择题 · 是非题 · 大题（问答/原理/结构/波形/分析/计算）<br>
+  整理自：上课PPT全12讲 + 作业解答(1-4章) + 期中考试 + 期末考试范围</p>
+</div>
+
+<!-- removed old TOC -->
+
+<!-- ==================== 绪论 ==================== -->
+<div class="section" id="s0">
+<h2>绪论</h2>
+
+<h3>测量的定义</h3>
+<table>
+  <tr><th style="width:80px">维度</th><th>定义</th></tr>
+  <tr><td>狭义</td><td>为确定被测对象<b>量值</b>而进行的一组操作</td></tr>
+  <tr><td>广义</td><td>为获取被测对象<b>信息</b>而进行的实践过程</td></tr>
+</table>
+
+<div class="analogy">
+  <div class="title">🧠 类比理解：测量 = "问问题"</div>
+  <p>狭义测量就像直接问"这个东西多重？"得到 5kg 的答案。<br>
+  广义测量则是"这个东西怎么样？"——你称了重量、量了尺寸、测了温度，综合得到对它的全面认知。<br>
+  被测对象=被问的人，测量设备=你的提问工具（秤/尺子），测量结果=得到的答案。</p>
+</div>
+
+<h3>测量的基本要素</h3>
+<p><span class="key-point">五要素</span>：被测对象 → 测量环境 → 测量设备（仪器）→ 测量人员 → 测量技术</p>
+
+<h3>电子测量的研究内容（五类）</h3>
+<table>
+  <tr><th>类别</th><th>内容</th><th>举例</th></tr>
+  <tr><td>电能量测量</td><td>电流、电压、电功率</td><td>万用表测电压</td></tr>
+  <tr><td>信号特征测量</td><td>波形、失真度、频率、周期、相位、频谱</td><td>示波器看波形</td></tr>
+  <tr><td>电路参量测量</td><td>R/L/C、幅频/相频特性</td><td>LCR表测电容</td></tr>
+  <tr><td>设备性能测量</td><td>可靠性、安全性、功能、兼容性</td><td>EMC测试</td></tr>
+  <tr><td>非电参量电测量</td><td>温度、压力、速度→传感器→电量</td><td>热电偶测温</td></tr>
+</table>
+
+<h3>电子测量的方法</h3>
+<table>
+  <tr><th>方法</th><th>特点</th><th>适用场景</th></tr>
+  <tr><td><b>直接测量</b></td><td>直接读数，简单快速</td><td>用电压表测电压</td></tr>
+  <tr><td><b>间接测量</b></td><td>测相关量后按公式计算，步骤多</td><td>测U和I算R=U/I</td></tr>
+  <tr><td><b>组合测量</b></td><td>改变条件多次测量，列方程组求解</td><td>测电阻温度系数α、β</td></tr>
+</table>
+
+<div class="analogy">
+  <div class="title">🧠 类比理解：直接 vs 间接 vs 组合</div>
+  <p><b>直接测量</b> = 用体重秤直接看体重。<br>
+  <b>间接测量</b> = 没有秤，你测了身高和腰围，用公式估算体重。<br>
+  <b>组合测量</b> = 你分别在早上、中午、晚上称体重，联立方程算出你的"真实体重"和"每天的体重波动规律"。</p>
+</div>
+
+<h3>电子测量的分类（按信号分析域）</h3>
+<table>
+  <tr><th>域</th><th>研究对象</th><th>常用仪器</th><th>通俗理解</th></tr>
+  <tr><td><b>时域</b></td><td>f(t)——被测量与时间的关系</td><td>示波器</td><td>"信号长什么样？"</td></tr>
+  <tr><td><b>频域</b></td><td>S(ω)——被测量与频率的关系</td><td>频谱分析仪</td><td>"信号里有哪些频率成分？"</td></tr>
+  <tr><td><b>数据域</b></td><td>数字信号的逻辑状态与时间</td><td>逻辑分析仪</td><td>"0和1是怎么变的？"</td></tr>
+  <tr><td><b>随机测量</b></td><td>噪声、干扰等随机信号</td><td>噪声仪</td><td>"杂乱的信号有多大？"</td></tr>
+</table>
+
+<div class="analogy">
+  <div class="title">🧠 类比理解：时域 vs 频域 = 乐谱 vs 演奏</div>
+  <p>时域测量就像<b>听音乐</b>——你听到的是声音随时间的变化（旋律的起伏）。<br>
+  频域测量就像<b>看乐谱</b>——你看到各个音符（频率成分）各自的强弱。<br>
+  同一首曲子，两种方式从不同角度描述了同一个东西。傅里叶变换就是从"演奏"还原出"乐谱"的数学工具。</p>
+</div>
+
+<h3>测量仪器发展历程</h3>
+<table>
+  <tr><th>代别</th><th>时期</th><th>核心特点</th></tr>
+  <tr><td>第一代</td><td>1950s前</td><td>模拟指针式仪表（电磁机械式）</td></tr>
+  <tr><td>第二代</td><td>1950s-60s</td><td>分立电子仪器（电子管/晶体管）</td></tr>
+  <tr><td>第三代</td><td>1970s</td><td>数字式仪表（中规模集成电路）</td></tr>
+  <tr><td>第四代</td><td>1980s</td><td>智能仪器（内含微处理器，功能固定）</td></tr>
+  <tr><td>第五代</td><td>1980s末</td><td>虚拟仪器（<b>"软件即仪器"</b>）</td></tr>
+  <tr><td>第六代</td><td>1990s</td><td>网络化仪器（网络传输+异地处理）</td></tr>
+</table>
+
+<h3>现代数字化测量系统组成</h3>
+<pre style="background:#f1f5f9;padding:12px 16px;border-radius:6px;font-size:0.95em;">
+传感器 → 调理电路 → 数据采集及存储电路(ADC) → 数据处理电路(MCU/FPGA/DSP) → 显示电路
+</pre>
+<table>
+  <tr><th>模块</th><th>功能</th></tr>
+  <tr><td>传感器</td><td>非电量→电量；电信号隔离（CT、PT、Hall传感器）</td></tr>
+  <tr><td>调理电路</td><td>放大/衰减、共模抑制、滤波、消抖、电平转换</td></tr>
+  <tr><td>数据采集及存储</td><td>以ADC+存储器为核心，模拟信号采集、转换、存储</td></tr>
+  <tr><td>数据处理</td><td>MCU/FPGA/DSP/PLC或通用计算机处理数据</td></tr>
+  <tr><td>显示电路</td><td>显示测量结果</td></tr>
+</table>
+
+<div class="analogy">
+  <div class="title">🧠 类比理解：测量系统 = 人的感官系统</div>
+  <p><b>传感器</b> = 眼睛/耳朵（感知外界信息）<br>
+  <b>调理电路</b> = 神经信号初步处理（放大微弱信号、过滤噪声）<br>
+  <b>数据采集</b> = 将连续感觉变成神经脉冲（模数转换）<br>
+  <b>数据处理</b> = 大脑思考分析<br>
+  <b>显示</b> = 嘴巴说出来/手写出来</p>
+</div>
+</div>
+
+<!-- ==================== 第1章 ==================== -->
+<div class="section" id="s1">
+<h2>第1章 测量误差与测量不确定度</h2>
+
+<div class="callout callout-info">
+  <b>📌 大题重点</b>
+  测量误差的计算 · 不确定度计算（标准→合成→扩展） · 异常值判断 · 测量结果报告
+</div>
+
+<h3>1.1 测量误差基础</h3>
+
+<h4>核心概念辨析</h4>
+<table>
+  <tr><th>概念</th><th>定义</th><th>可获知性</th></tr>
+  <tr><td><b>真值 A₀</b></td><td>物理量客观存在的真实数值</td><td style="color:#dc2626">❌ 不可能准确获知</td></tr>
+  <tr><td><b>约定量值 x₀</b></td><td>用更高级仪器测得的值，或已修正的多次测量平均值</td><td style="color:#059669">✅ 可获取</td></tr>
+  <tr><td><b>测量误差</b></td><td>测得值 − 参考量值</td><td>—</td></tr>
+</table>
+
+<div class="analogy">
+  <div class="title">🧠 类比：真值 vs 约定量值 = 靶心 vs 你认为的靶心</div>
+  <p><b>真值A₀</b>就像箭靶的正中心——它客观存在，但你永远无法100%精确地知道它到底在哪（因为你的测量工具总是有误差）。<br>
+  <b>约定量值x₀</b>就像你用更高精度的瞄准器确认后的"我们认为的靶心"——虽然不是绝对的真值，但已经是目前能得到的最可信的参照。<br>
+  <b>测量误差</b>就是你的箭偏离靶心的距离。</p>
+</div>
+
+<h4>误差的三种表示</h4>
+<table>
+  <tr><th>名称</th><th>公式</th><th>有无量纲</th><th>用途</th></tr>
+  <tr><td><b>绝对误差</b></td><td>Δx = x − x₀</td><td>有（与被测量同单位）</td><td>反映偏离程度和方向</td></tr>
+  <tr><td><b>示值相对误差</b></td><td>γ = Δx/x × 100%</td><td>无</td><td>日常表达</td></tr>
+  <tr><td><b>引用（满度）误差</b></td><td>γ<sub>m</sub> = Δx/x<sub>m</sub> × 100%</td><td>无</td><td>划分仪表准确度等级</td></tr>
+</table>
+
+<h4>误差的两大分类——最重要的辨析</h4>
+<table>
+  <tr><th></th><th>系统误差 ε</th><th>随机误差 δ</th></tr>
+  <tr><td><b>本质</b></td><td>恒定或按可预见方式变化</td><td>大小和符号以不可预知方式变化</td></tr>
+  <tr><td><b>来源</b></td><td>设备缺陷、环境不合要求、方法不完善、人员习惯</td><td>多种微小、独立、无规律的随机因素</td></tr>
+  <tr><td><b>可否修正</b></td><td style="color:#059669">✅ 可以（用修正值c）</td><td style="color:#dc2626">❌ 不能修正也不能消除</td></tr>
+  <tr><td><b>减小方法</b></td><td>修正、改进方法、改善环境</td><td>增加测量次数取平均</td></tr>
+  <tr><td><b>统计特性</b></td><td>ε = x̄(∞次) − x₀</td><td>E(δ)=0，服从正态分布</td></tr>
+</table>
+
+<div class="analogy">
+  <div class="title">🧠 类比：打靶理解系统误差 vs 随机误差</div>
+  <p>你射了10箭到靶上：<br>
+  <b>系统误差</b> = 所有箭都偏在靶心左边——你的瞄具有固定偏差（可以校准修正）。<br>
+  <b>随机误差</b> = 箭散布在靶心周围，有的左上有的右下——你的手每次都有微小抖动（无法消除，但多射几次取平均，落点就接近靶心了）。<br>
+  <b>系统误差</b>影响的是"准不准"（准确性），<b>随机误差</b>影响的是"稳不稳"（分散性/精密度）。</p>
+</div>
+
+<h4>随机误差的四个性质</h4>
+<table>
+  <tr><th>性质</th><th>含义</th></tr>
+  <tr><td>① <b>单峰性</b></td><td>绝对值小的误差出现机会比大的多</td></tr>
+  <tr><td>② <b>有界性</b></td><td>绝对值不会超过一定界限</td></tr>
+  <tr><td>③ <b>对称性</b></td><td>正负误差出现机会几乎相同（次数足够多时）</td></tr>
+  <tr><td>④ <b>抵偿性</b></td><td>算术平均值趋于零（次数足够多时）</td></tr>
+</table>
+
+<h4>异常值的判断准则</h4>
+<table>
+  <tr><th></th><th>莱特准则</th><th>格拉布斯准则</th></tr>
+  <tr><td><b>判断条件</b></td><td>|v<sub>k</sub>| > 3s(x<sub>k</sub>)</td><td>|v<sub>k</sub>| > G<sub>p</sub>(n)·s(x<sub>k</sub>)</td></tr>
+  <tr><td><b>适用条件</b></td><td>正态分布，<b>n ≥ 20</b></td><td>各种分布，测量次数<b>多或少均可</b></td></tr>
+  <tr><td><b>重要提醒</b></td><td colspan="2">多个可疑数据应<b>逐个剔除</b>，每次剔除后重新计算平均值和标准差！</td></tr>
+</table>
+
+<div class="callout callout-warn">
+  <b>⚠️ 期中考试原题</b>
+  对非正态分布的少量测量数据（n&lt;20）中的异常值进行判断时，应采用 <b>格拉布斯准则</b>。（不能用莱特准则！）
+</div>
+
+<h3>1.2 测量不确定度</h3>
+
+<div class="analogy">
+  <div class="title">🧠 类比：不确定度 = "我有多不确定"</div>
+  <p>你量了桌子长度，说是 1.50m。<br>
+  <b>测量结果</b> = 1.50m（你最好的估计）<br>
+  <b>不确定度</b> = ±0.01m（你承认你可能差个1厘米）<br>
+  这就像说"我90%确定桌子的长度在1.49m到1.51m之间"。<br>
+  不确定度不是说你测错了，而是<b>诚实地说出"我的测量有多可信"</b>。</p>
+</div>
+
+<h4>不确定度的四级体系</h4>
+<table>
+  <tr><th>级别</th><th>符号</th><th>评定方法</th><th>关系</th></tr>
+  <tr><td>A类标准不确定度</td><td>u<sub>A</sub></td><td>统计方法（用实验标准差）</td><td rowspan="2">→ 合成</td></tr>
+  <tr><td>B类标准不确定度</td><td>u<sub>B</sub></td><td>非统计方法（基于经验/假设分布）</td></tr>
+  <tr><td>合成标准不确定度</td><td>u<sub>c</sub></td><td>各分量合成</td><td>→ 扩展</td></tr>
+  <tr><td>扩展不确定度</td><td>U</td><td>U = k·u<sub>c</sub>（k一般取2）</td><td>最终报告</td></tr>
+</table>
+
+<div class="callout callout-danger">
+  <b>⚠️ 常见错误：A类≠随机误差，B类≠系统误差！</b>
+  A类/B类是按<b>评定方法</b>分类的，不是按误差性质分的。期中考试考过这个判断题（答案是×）。
+</div>
+
+<h4>A类评定——贝塞尔法</h4>
+<div class="formula">s(x<sub>k</sub>) = √[1/(n−1) · Σ(x<sub>k</sub> − x̄)²] （实验标准差）</div>
+<div class="formula">u<sub>A</sub>(x̄) = s(x̄) = s(x<sub>k</sub>) / √n （A类标准不确定度）</div>
+<p>自由度：ν = n − 1</p>
+
+<h4>A类评定——极差法（n较小时）</h4>
+<div class="formula">R = x<sub>max</sub> − x<sub>min</sub></div>
+<div class="formula">s(x<sub>k</sub>) = R / C （C为极差系数，查表）</div>
+<div class="formula">u<sub>A</sub>(x̄) = s(x<sub>k</sub>) / √n = R / (C√n)</div>
+
+<h4>B类评定——三种情况</h4>
+<table>
+  <tr><th>给定信息</th><th>公式</th><th>分布假设</th></tr>
+  <tr><td>扩展不确定度U(x)</td><td>u(x) = U(x) / k<sub>p</sub></td><td>无说明→正态分布</td></tr>
+  <tr><td>置信区间[a₋, a₊]</td><td>u(x) = a / k<sub>p</sub>（a为半宽）</td><td>无说明→正态分布</td></tr>
+  <tr><td>最大允许误差±A</td><td>u(x) = A / √3</td><td style="color:#dc2626"><b>均匀分布！</b></td></tr>
+</table>
+
+<div class="callout callout-warn">
+  <b>⚠️ 期中考试原题</b>
+  B类评定已知最大允许误差且没有特别说明时，估计分布为 <b>均匀分布</b>。
+</div>
+
+<h4>合成标准不确定度</h4>
+<p><b>直接测量</b>（各分量互不相关）：</p>
+<div class="formula">u<sub>c</sub>(x) = √[Σ u<sub>k</sub>²(x)]</div>
+
+<p><b>间接测量</b>Y = f(X₁, X₂, ...)，输入量互不相关：</p>
+<div class="formula">u<sub>c</sub>(y) = √[Σ (∂f/∂x<sub>i</sub>)² · u²(x<sub>i</sub>)] = √[Σ c<sub>i</sub>² · u²(x<sub>i</sub>)]</div>
+<p>c<sub>i</sub> = ∂f/∂x<sub>i</sub> 称为<b>灵敏系数</b>，反映第i个输入量的不确定度对输出量不确定度的影响程度。</p>
+
+<p><b>函数为 y = c·x₁<sup>p₁</sup>·x₂<sup>p₂</sup>·... 且各量互不相关时</b>（相对形式更方便）：</p>
+<div class="formula">u<sub>crel</sub>(y) = √[Σ (p<sub>i</sub> · u<sub>rel</sub>(x<sub>i</sub>))²]</div>
+
+<div class="analogy">
+  <div class="title">🧠 类比：灵敏系数 = 杠杆的放大倍数</div>
+  <p>如果 P = U²/R，那么 U 变化1%对P的影响是2%（因为p=2），R变化1%对P的影响是1%（因为p=-1，取绝对值）。<br>
+  <b>灵敏系数</b>就是指数p<sub>i</sub>——它告诉你输入端的不确定度被"放大"了多少倍传递到输出端。</p>
+</div>
+
+<h4>扩展不确定度</h4>
+<div class="formula">U = k · u<sub>c</sub>(y)</div>
+<p>k一般取2~3，多数取k=2。若不注明，默认k=2。</p>
+
+<h4>数据修约规则</h4>
+<table>
+  <tr><th>修约对象</th><th>规则</th></tr>
+  <tr><td>不确定度</td><td>保留1~2位；首位为1或2时保留两位。采用<b>"四舍六入逢五取偶"</b></td></tr>
+  <tr><td>测量结果</td><td>末位与不确定度的末位对齐</td></tr>
+</table>
+
+<div class="callout callout-tip">
+  <b>💡 修约口诀</b>
+  四舍六入五取偶——小于0.5舍，大于0.5入，等于0.5时让末位变成偶数。
+</div>
+</div>
+
+<!-- ==================== 第1章作业 ==================== -->
+<div class="section" id="s1-hw">
+<h2>📝 第1章 重点作业题精讲</h2>
+
+<div class="problem">
+  <div class="p-title">作业第1题：示值误差的符合性评定</div>
+  <div class="k-tags"><span class="k-tag">示值误差</span><span class="k-tag">最大允许误差MPE</span><span class="k-tag">扩展不确定度</span><span class="k-tag">符合性评定</span></div>
+  <div class="k-hint">两步判断：①先看U₉₅是否≤⅓·MPEV（决定用哪种判定规则）；②再比较|Δx|与MPEV。注意MPEV=|MPE|取绝对值。</div>
+  <p class="p-desc">将最大允许误差为±0.3mA的某电流表和标准电流表串联测量电路的电流。已知电流表的示值为19.82mA，标准表的读数为20.06mA，求该电流表的示值误差。若已知示值误差的扩展不确定度U₉₅为0.05mA，试判断在此测量中电流表的示值误差是否合格。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>示值误差：</b>ΔI = I − I₀ = 19.82 − 20.06 = <b>−0.24mA</b></div>
+      <div class="step"><b>最大误差限：</b>MPEV = |MPE| = |±0.3| = 0.3mA</div>
+      <div class="step">由于 U₉₅=0.05mA &lt; ⅓×MPEV=0.1mA，且 |ΔI|=0.24mA &lt; MPEV=0.3mA，<b>判定为合格</b>。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第2题：格拉布斯检验法判别异常值</div>
+  <div class="k-tags"><span class="k-tag">异常值判别</span><span class="k-tag">格拉布斯准则</span><span class="k-tag">置信概率</span></div>
+  <div class="k-hint">步骤：①求x̄和s(x_k)→②查表得G_p(n)→③比较|v_k|与G_p(n)·s(x_k)。注意n&lt;20不能用莱特准则，必须用格拉布斯！</div>
+  <p class="p-desc">对某电压的测量数据如下：10.32, 10.28, 10.21, 10.41, 10.25, 10.52, 10.31, 10.32, 10.04 (mV)，试用格拉布斯检验法判别测量数据中是否存在异常值。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">算术平均值：Ū = <b>10.296mV</b>；实验标准差：s(U_k) = <b>0.132mV</b></div>
+      <div class="step">取置信概率p=99%，n=9，查表得 G₉₉(9)=2.32，G₉₉(9)·s(U_k)=2.32×0.132=<b>0.306mV</b></div>
+      <div class="step">第9次数据残差最大：|U₉−Ū|=|10.04−10.296|=0.256mV &lt; 0.306mV，<b>不是异常值</b>。数据中不存在异常值。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第3题：A类标准不确定度——贝塞尔法 vs 极差法</div>
+  <div class="k-tags"><span class="k-tag">A类标准不确定度</span><span class="k-tag">贝塞尔法</span><span class="k-tag">极差法</span><span class="k-tag">自由度</span></div>
+  <div class="k-hint">关键区分：n≥10用贝塞尔法（自由度=n−1），n少用极差法（查表得C和ν）。u<sub>A</sub>(x̄)=s(x<sub>k</sub>)/√n 两法通用，差别在s(x<sub>k</sub>)怎么求。</div>
+  <p class="p-desc">对某电阻重复测量8次：802.40, 802.50, 802.38, 802.48, 802.42, 802.46, 802.45, 802.43 (Ω)，分别用贝塞尔法和极差法求A类标准不确定度。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>贝塞尔法：</b><br>x̄ = 802.44Ω<br>s(x<sub>k</sub>) = √[Σv<sub>k</sub>²/(8−1)] = √[0.0112/7] = 0.040Ω<br>u<sub>A</sub> = s(x̄) = s(x<sub>k</sub>)/√8 = 0.040/2.828 = <b>0.014Ω</b><br>自由度 ν = n−1 = <b>7</b></div>
+      <div class="step"><b>极差法：</b><br>R = 802.50 − 802.38 = 0.12Ω<br>查表n=8时C=2.85<br>s(x<sub>k</sub>) = R/C = 0.12/2.85 = 0.042Ω<br>u<sub>A</sub> = s(x<sub>k</sub>)/√8 = 0.042/2.828 = <b>0.015Ω</b><br>自由度查表：ν = <b>6.0</b></div>
+      <div class="step"><b>💡 技巧：</b>两种方法结果接近（0.014 vs 0.015），贝塞尔法自由度更高更可靠。n≥10用贝塞尔法，n少时极差法也可用。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第4题：B类标准不确定度（已知扩展不确定度）</div>
+  <div class="k-tags"><span class="k-tag">B类标准不确定度</span><span class="k-tag">扩展不确定度</span><span class="k-tag">包含因子</span><span class="k-tag">正态分布</span></div>
+  <div class="k-hint">已知扩展不确定度U和置信概率p→查正态分布表得k_p→u=U/k_p。p=99%时k=2.576。注意μΩ→Ω的单位换算。</div>
+  <p class="p-desc">某校准证书说明，标称值为10Ω的标准电阻器的电阻R在20°C时完整的测量结果为10.000742Ω±29μΩ（p＝99%），求该电阻器电阻的标准不确定度，并说明是属于哪一类评定的不确定度。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">p=99%，查正态分布表得包含因子 k₉₉ = <b>2.576</b></div>
+      <div class="step">u(R) = U(R)/k₉₉ = 29×10⁻⁶/2.576 ≈ <b>11×10⁻⁶Ω</b></div>
+      <div class="step">利用校准证书信息评定→属于<b>B类标准不确定度</b>评定。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第5题：间接测量+完全正相关(r=1)的合成不确定度</div>
+  <div class="k-tags"><span class="k-tag">间接测量</span><span class="k-tag">完全正相关r=1</span><span class="k-tag">灵敏系数</span><span class="k-tag">合成标准不确定度</span></div>
+  <div class="k-hint">当r=1（完全正相关）时，u_c(y)=|Σc_i·u(x_i)|（直接相加取绝对值），而非平方和开根号！这是最容易被忽略的区别。I=U/R→c₁=1/R，c₂=−U/R²。</div>
+  <p class="p-desc">测得R=4.26Ω，s(R)=0.02Ω；U=16.50V，s(U)=0.05V。已知相关系数r(U,R)=1，试求电流I的测量值及合成标准不确定度。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>电流测量值：</b>I = U/R = 16.50/4.26 = <b>3.87A</b></div>
+      <div class="step"><b>灵敏系数：</b>c₁=∂I/∂U=1/R=1/4.26=0.235；c₂=∂I/∂R=−U/R²=−16.50/4.26²=−0.909</div>
+      <div class="step">r=1（完全正相关），u_c(I)=|c₁·u(U)+c₂·u(R)|=|0.235×0.05+(−0.909)×0.02| =|0.01175−0.01818|=<b>0.0064A</b></div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第6题：直接测量+合成标准不确定度（最综合的题型）</div>
+  <div class="k-tags"><span class="k-tag">合成标准不确定度</span><span class="k-tag">灵敏系数</span><span class="k-tag">A类+B类评定</span><span class="k-tag">间接测量</span></div>
+  <div class="k-hint">5步解题框架：①最佳估计值→②不确定度来源分析→③各分量评定(A/B类)→④合成(u<sub>c</sub>=√[Σc<sub>i</sub>²u²(x<sub>i</sub>)])→⑤报告。注意灵敏系数c<sub>i</sub>=∂f/∂x<sub>i</sub>。</div>
+  <p class="p-desc">用数字万用表20V档测电压U（10次数据），已知I=22.5mA（扩展不确定度0.5mA，k=2），U和I互不相关。数字表最大允差：±(0.5%读数+0.2%量程)。求功率P及其合成标准不确定度。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>Step1-最佳估计值：</b>Ū = 12.60V，P = Ū·I = 12.60×0.0225 = <b>0.2835W</b></div>
+      <div class="step"><b>Step2-电压的不确定度分量：</b><br>① 重复性(A类)：s(U<sub>k</sub>) = 0.082V，u₁(U) = 0.082/√10 = <b>0.026V</b>，ν₁ = 9<br>② 数字表不准(B类)：A = 0.5%×12.60+0.2%×20 = 0.103V，u₂(U) = 0.103/√3 = <b>0.059V</b>，ν₂→∞</div>
+      <div class="step"><b>Step3-电压的合成不确定度：</b><br>u<sub>c</sub>(U) = √[0.026²+0.059²] = <b>0.064V</b></div>
+      <div class="step"><b>Step4-电流的不确定度（B类）：</b><br>u(I) = U(I)/k = 0.5mA/2 = <b>0.00025A</b>，ν(I)→∞</div>
+      <div class="step"><b>Step5-功率的合成不确定度（P=U·I，互不相关）：</b><br>c₁ = ∂P/∂U = I = 0.0225，c₂ = ∂P/∂I = U = 12.60<br>u<sub>c</sub>(P) = √[(0.0225×0.064)²+(12.60×0.00025)²] = √[2.07×10⁻⁶+9.92×10⁻⁶] = <b>0.0035W</b></div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第7题：幂函数形式的相对合成不确定度</div>
+  <div class="k-tags"><span class="k-tag">相对合成标准不确定度</span><span class="k-tag">幂函数</span><span class="k-tag">有效自由度</span><span class="k-tag">扩展不确定度</span></div>
+  <div class="k-hint">y=c·x₁<sup>p₁</sup>·x₂<sup>p₂</sup>…时，u<sub>crel</sub>(y)=√[Σ(p<sub>i</sub>·u<sub>rel</sub>(x<sub>i</sub>))²]。指数p<sub>i</sub>就是灵敏系数的相对形式，直接乘相对不确定度即可。</div>
+  <p class="p-desc">y = x₁·x₂³/x₃²（即 x₁·x₂³·x₃⁻²），各x互不相关。u<sub>rel</sub>(x₁)=2.0%，u<sub>rel</sub>(x₂)=1.5%，u<sub>rel</sub>(x₃)=1.0%。求y的相对扩展不确定度(p=95%)。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>相对合成：</b><br>u<sub>crel</sub>(y) = √[(1×2.0%)²+(3×1.5%)²+(−2×1.0%)²] = √[4+20.25+4]% = √28.25% = <b>5.32%</b></div>
+      <div class="step"><b>有效自由度：</b>约17（计算过程略），查t分布表：k₉₅=t₉₅(17)=2.11</div>
+      <div class="step"><b>相对扩展不确定度：</b>U<sub>95rel</sub> = 2.11×5.32% ≈ <b>11.2%</b></div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第8题：测量结果表达——修约练习</div>
+  <div class="k-tags"><span class="k-tag">数据修约</span><span class="k-tag">四舍六入逢五取偶</span><span class="k-tag">测量结果表达</span></div>
+  <div class="k-hint">修约两步走：①先修不确定度（首位1或2→保留两位，其他→保留一位）；②再将测量结果的末位与不确定度的末位对齐。</div>
+  <p class="p-desc">判断以下表达是否正确，若不正确请改正：</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <table>
+        <tr><th>原表达</th><th>改正</th><th>原因</th></tr>
+        <tr><td>3.427±0.193</td><td><b>3.43±0.19</b></td><td>不确定度0.193→修约为0.19（两位），结果末位对齐到百分位</td></tr>
+        <tr><td>746±2.45</td><td><b>746.0±2.4</b></td><td>不确定度2.45→2.4（两位），结果末位对齐到十分位</td></tr>
+        <tr><td>0.002654±0.0135</td><td><b>0.003±0.014</b></td><td>不确定度0.0135→0.014，结果末位对齐到千分位</td></tr>
+        <tr><td>6523.587±0.20501</td><td><b>6523.59±0.21</b></td><td>不确定度0.20501→0.21，结果末位对齐到百分位</td></tr>
+      </table>
+    </div>
+  </details>
+</div>
+</div>
+
+<!-- ==================== 第2章 ==================== -->
+<div class="section" id="s2">
+<h2>第2章 电压测量技术</h2>
+
+<div class="callout callout-info">
+  <b>📌 大题重点</b>
+  三种电子电压表换算 · 逐次逼近式DVM（表格） · 双斜积分式DVM（波形+公式） · 性能指标
+</div>
+
+<h3>2.1 交流电压的表征量</h3>
+<table>
+  <tr><th>表征量</th><th>定义</th><th>备注</th></tr>
+  <tr><td><b>峰值 U<sub>P</sub></b></td><td>一个周期内偏离零电平的最大值</td><td>正负峰值可能不等</td></tr>
+  <tr><td><b>幅值 U<sub>m</sub></b></td><td>偏离直流分量U₀的最大值</td><td></td></tr>
+  <tr><td><b>平均值 Ū</b></td><td>Ū = (1/T)∫u(t)dt</td><td>通常指全波平均值</td></tr>
+  <tr><td><b>有效值 U</b></td><td>U = √[(1/T)∫u²(t)dt]</td><td>反映能量，最常用</td></tr>
+</table>
+
+<h4>波形因数与波峰因数（必背！）</h4>
+<table>
+  <tr><th></th><th>公式</th><th>正弦波</th><th>方波</th><th>三角波</th></tr>
+  <tr><td><b>波形因数 K<sub>F</sub></b></td><td>U / Ū（有效值/平均值）</td><td><b>1.11</b></td><td><b>1.00</b></td><td><b>1.15</b>≈2/√3</td></tr>
+  <tr><td><b>波峰因数 K<sub>P</sub></b></td><td>U<sub>P</sub> / U（峰值/有效值）</td><td><b>√2≈1.414</b></td><td><b>1.00</b></td><td><b>√3≈1.73</b></td></tr>
+</table>
+
+<div class="analogy">
+  <div class="title">🧠 类比：波形因数 = 形状系数</div>
+  <p>K<sub>F</sub>越大，说明波形越"尖"——同样的平均值下，尖的波形有效值更大（因为能量更集中）。<br>
+  方波K<sub>F</sub>=1，说明方波的"饱满度"最高；三角波K<sub>F</sub>=1.15最大，说明它最"瘦"。<br>
+  想象装水：同样的平均水位，方形容器装的水和V形容器装的水不一样多——方波"利用率"最高。</p>
+</div>
+
+<h3>2.2 三种模拟电子电压表——本章最核心的考点</h3>
+
+<h4>三种检波器与电压表对比</h4>
+<table>
+  <tr><th></th><th>均值电压表</th><th>有效值电压表</th><th>峰值电压表</th></tr>
+  <tr><td><b>检波原理</b></td><td>I ∝ 平均值 Ū</td><td>I ∝ 有效值 U</td><td>I ∝ 峰值 U<sub>P</sub></td></tr>
+  <tr><td><b>刻度方式</b></td><td>按正弦波有效值刻</td><td>按有效值刻</td><td>按正弦波有效值刻</td></tr>
+  <tr><td><b>正弦信号</b></td><td>读数A=有效值 ✅</td><td>读数A=有效值 ✅</td><td>读数A=有效值 ✅</td></tr>
+  <tr><td><b>非正弦信号</b></td><td>A无直接物理意义</td><td><b>A=有效值 ✅</b></td><td>A无直接物理意义</td></tr>
+</table>
+
+<h4>换算公式（必须掌握！）</h4>
+
+<div class="callout callout-tip">
+  <b>💡 均值电压表换算步骤：</b><br>
+  ① Ū = A / K<sub>F~</sub> = A / 1.11 ≈ 0.9A（从读数求平均值）<br>
+  ② U = Ū · K<sub>F(被测)</sub>（平均值×被测波形因数=有效值）<br>
+  ③ U<sub>P</sub> = U · K<sub>P(被测)</sub>
+</div>
+
+<div class="callout callout-tip">
+  <b>💡 峰值电压表换算步骤：</b><br>
+  ① U<sub>P</sub> = K<sub>P~</sub> · A = √2 · A（从读数求峰值）<br>
+  ② U = U<sub>P</sub> / K<sub>P(被测)</sub>（峰值/被测波峰因数=有效值）<br>
+  ③ Ū = U / K<sub>F(被测)</sub>
+</div>
+
+<div class="callout callout-tip">
+  <b>💡 有效值电压表换算步骤：</b><br>
+  ① U = A（读数就是有效值！）<br>
+  ② Ū = U / K<sub>F(被测)</sub><br>
+  ③ U<sub>P</sub> = U · K<sub>P(被测)</sub>
+</div>
+
+<div class="analogy">
+  <div class="title">🧠 类比：三种电压表 = 三种翻译官</div>
+  <p><b>有效值电压表</b> = 精通所有语言的翻译——不管你说什么语言（正弦/三角/方波），它都能直接告诉你正确的有效值。<br>
+  <b>均值电压表</b> = 只会翻译正弦波——听到正弦波能正确翻译有效值，听到其他语言就乱翻（读数无意义），但你知道它的"翻译习惯"（按平均值工作），就能自己手动换算。<br>
+  <b>峰值电压表</b> = 也只会翻译正弦波——它按峰值来感知，同样需要你手动换算非正弦信号。</p>
+</div>
+
+<h3>2.3 数字电压表（DVM）</h3>
+
+<h4>逐次逼近比较式DVM（重点掌握转换表格）</h4>
+
+<p><b>组成</b>：基准电压源 → D/A转换器 → 比较器 → 逐次逼近寄存器(SAR) → 控制逻辑 → 译码显示</p>
+
+<p><b>D/A转换器输出电压</b>：</p>
+<div class="formula">U<sub>o</sub> = (U<sub>ref</sub> / 2<sup>n</sup>) · Σ a<sub>i</sub> · 2<sup>i</sup>（i从0到n-1）</div>
+
+<div class="analogy">
+  <div class="title">🧠 类比：逐次逼近 = 天平称重</div>
+  <p>你要称一个未知重量的物体（U<sub>x</sub>），手头有砝码：128g, 64g, 32g, 16g, 8g, 4g, 2g, 1g。<br>
+  ① 先放128g → 太重了，拿掉<br>
+  ② 放64g → 还重，拿掉<br>
+  ③ 放32g → 轻了，保留<br>
+  ④ 再加16g(共48g) → 还轻，保留<br>
+  ...以此类推，每次放最大可用砝码，太重就撤，太轻就留。<br>
+  这就是<b>二分法搜索</b>——每一位的权重是上一位的一半，n位ADC需要n+1步完成。</p>
+</div>
+
+<h4>双斜积分式DVM（重点掌握波形和公式）</h4>
+
+<table>
+  <tr><th>阶段</th><th>时间</th><th>操作</th><th>积分器输出</th></tr>
+  <tr><td><b>准备</b></td><td>t₀~t₁</td><td>S₄接通，积分器清零</td><td>U<sub>o</sub> = 0</td></tr>
+  <tr><td><b>采样（定时积分）</b></td><td>t₁~t₂</td><td>S₁接通，接入U<sub>x</sub>积分</td><td>U<sub>o</sub>(t₂) = −(T₁/RC)·U<sub>x</sub></td></tr>
+  <tr><td><b>比较（定值积分）</b></td><td>t₂~t₃</td><td>S₃接通，接入−U<sub>ref</sub>反向积分</td><td>U<sub>o</sub>(t₃) = 0</td></tr>
+</table>
+
+<div class="formula">U<sub>x</sub> = (N<sub>2</sub> / N<sub>1</sub>) · U<sub>ref</sub></div>
+
+<p><b>特点对比</b>：</p>
+<table>
+  <tr><th></th><th>逐次逼近式</th><th>双斜积分式</th></tr>
+  <tr><td>速度</td><td style="color:#059669"><b>快</b></td><td style="color:#dc2626"><b>慢</b></td></tr>
+  <tr><td>抗干扰</td><td style="color:#dc2626">差</td><td style="color:#059669"><b>强</b></td></tr>
+  <tr><td>精度</td><td>高</td><td style="color:#059669"><b>更高</b></td></tr>
+  <tr><td>典型应用</td><td>高速数据采集、工业控制</td><td>数字万用表</td></tr>
+</table>
+
+<div class="analogy">
+  <div class="title">🧠 类比：双斜积分式 = 用沙漏测高度</div>
+  <p>采样阶段：让水流进量筒（固定时间T₁），水位升到多高取决于水压（U<sub>x</sub>越大，水位越高）。<br>
+  比较阶段：用一个固定负压把水抽回去，计时抽到零水位的时间T₂。<br>
+  U<sub>x</sub>越大→进的水越多→抽回去需要的时间T₂越长→N₂越大。<br>
+  这就是为什么U<sub>x</sub> = (N₂/N₁)·U<sub>ref</sub>——N₂直接正比于被测电压。RC参数在两次积分中被约掉了，所以对元件精度要求低！</p>
+</div>
+
+<h4>DVM性能指标</h4>
+<table>
+  <tr><th>指标</th><th>说明</th></tr>
+  <tr><td><b>显示位数</b></td><td>3½位=最大显示1999，4½位=最大显示19999，"半位"指首位只能显示0或1</td></tr>
+  <tr><td><b>精度</b></td><td>ΔU = ±(a%U<sub>x</sub> + n个字) 或 ΔU = ±(a%U<sub>x</sub> + β%U<sub>m</sub>)</td></tr>
+  <tr><td><b>分辨力</b></td><td>最小量程时末位±1个字对应的电压值</td></tr>
+  <tr><td><b>量程选择原则</b></td><td>选与被测电压尽量接近的量程，减小满度误差的影响</td></tr>
+</table>
+
+<div class="callout callout-warn">
+  <b>⚠️ "1个字"的含义</b><br>
+  4位DVM，1V档最大显示0.9999V，则"1个字"=0.0001V。<br>
+  同一表在100V档最大显示99.99V，则"1个字"=0.01V。<br>
+  <b>"1个字"的值由显示位数和量程共同决定！</b>
+</div>
+</div>
+
+<!-- ==================== 第2章作业 ==================== -->
+<div class="section" id="s2-hw">
+<h2>📝 第2章 重点作业题精讲</h2>
+
+<div class="problem">
+  <div class="p-title">判断题（6道）——检波方式与DVM特性辨析</div>
+  <div class="k-tags"><span class="k-tag">峰值检波</span><span class="k-tag">双斜积分DVM</span><span class="k-tag">逐次逼近DVM</span><span class="k-tag">量化误差</span><span class="k-tag">输入阻抗</span></div>
+  <div class="k-hint">核心辨析：峰值表测非正弦→读数不是峰值也不是有效值；双斜积分结果与RC无关（积分过程中约掉了）；逐次逼近也会产生量化误差；第二次积分时间与U<sub>x</sub>成正比。</div>
+  <p class="p-desc">
+  1. 峰值检波电压表测量正弦波时读数为峰值，测量非正弦波时读数为有效值。<br>
+  2. 双斜积分式数字电压表的测量结果与积分电阻和电容值无关。<br>
+  3. 直流数字电压表的输入阻抗越高越好。<br>
+  4. 选择积分时间T₁为工频周期的整数倍时，双斜积分式DVM对工频串模干扰的抑制能力很强。<br>
+  5. 逐次逼近式DVM不会产生量化误差。<br>
+  6. 在双斜积分过程中，第一次积分时间固定，第二次积分时间与输入电压成正比。
+  </p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">1. <b>×</b> —— 峰值表测非正弦波时读数既不是峰值也不是有效值，只是按正弦有效值刻度的换算值。</div>
+      <div class="step">2. <b>√</b> —— U_x=(N₂/N₁)×U_ref，RC在两次积分中约掉，结果与RC无关。</div>
+      <div class="step">3. <b>√</b> —— 输入阻抗越高，对被测电路的分流/负载效应越小，测量越准确。</div>
+      <div class="step">4. <b>√</b> —— T₁为工频周期(20ms)整数倍时，工频干扰在积分区间内平均为零，被有效抑制。</div>
+      <div class="step">5. <b>×</b> —— 任何数字仪表都有量化误差（±1误差），逐次逼近式也不例外。</div>
+      <div class="step">6. <b>√</b> —— 第一次积分（定时积分）T₁固定；第二次积分（定值积分）T₂∝U_x。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">选择题（3道）——电压表读数与DVM性能</div>
+  <div class="k-tags"><span class="k-tag">均值检波</span><span class="k-tag">DVM性能指标</span><span class="k-tag">双斜vs逐次逼近</span></div>
+  <div class="k-hint">均值表测非正弦→读数是"正弦有效值刻度下的换算值"（非真实有效值/平均值/峰值）。DVM主要指标：精度/输入阻抗/测量速度，不含输出功率。双斜抗干扰强但慢，逐次逼近快但怕噪声。</div>
+  <p class="p-desc">
+  1. 平均值检波电压表测量非正弦波时，其读数为：A.非正弦波的有效值 B.非正弦波的平均值 C.正弦波有效值刻度下的换算值 D.非正弦波的峰值<br>
+  2. 下列哪一项不是直流数字电压表的主要性能指标？A.精度 B.输入阻抗 C.测量速度 D.输出功率<br>
+  3. 关于双斜积分与逐次逼近式DVM的优缺点，正确的是：A.双斜速度更快 B.逐次逼近抗干扰更强 C.双斜精度主要受比较器影响 D.逐次逼近易受瞬时噪声影响
+  </p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">1. <b>C</b> —— 均值表按正弦有效值刻度，测非正弦时读数只是刻度换算值。</div>
+      <div class="step">2. <b>D</b> —— DVM是测量仪器，输出功率不是其性能指标。</div>
+      <div class="step">3. <b>D</b> —— 逐次逼近比较器敏感，易受瞬时噪声/干扰影响。A×（双斜慢），B×（双斜抗干扰强），C×（双斜精度主要受基准电压U_ref影响）。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">填空题（6空）——交流电压基础知识</div>
+  <div class="k-tags"><span class="k-tag">交流电压表征</span><span class="k-tag">波形因数</span><span class="k-tag">波峰因数</span><span class="k-tag">有效值</span><span class="k-tag">平均值</span></div>
+  <div class="k-hint">三大表征量：峰值(U_P)、有效值(U)、平均值(Ū)。有效值即均方根值(RMS)。波形因数K_F=U/Ū，波峰因数K_P=U_P/U。正弦波K_F=1.11，K_P=√2。</div>
+  <p class="p-desc">
+  1. 交流电压的三种基本表征量为______、______、______。<br>
+  2. 交流电压的有效值又称______值，其数学定义为均方根值。<br>
+  3. 交流电压的平均值是指______值。<br>
+  4. 交流电压的波形因数定义为______与______之比。<br>
+  5. 交流电压的波峰因数定义为______与______之比。<br>
+  6. 对于正弦波，波形因数为______，波峰因数为______。
+  </p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">1. <b>峰值、有效值、平均值</b></div>
+      <div class="step">2. <b>均方根</b>值</div>
+      <div class="step">3. <b>全波整流平均</b>值</div>
+      <div class="step">4. <b>有效值</b>与<b>平均值</b>之比</div>
+      <div class="step">5. <b>峰值</b>与<b>有效值</b>之比</div>
+      <div class="step">6. <b>1.11</b>（≈π/(2√2)）、<b>1.414</b>（√2）</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第1题（原第四题）：三种电压表测不同波形（最经典考题）</div>
+  <div class="k-tags"><span class="k-tag">均值电压表</span><span class="k-tag">波形因数K<sub>F</sub></span><span class="k-tag">非正弦波换算</span></div>
+  <div class="k-hint">三步换算：①Ū=A/K<sub>F~</sub>=A/1.11（反推平均值）→②U=Ū·K<sub>F(被测)</sub>（乘真实波形因数=有效值）→③记住：非正弦时读数A≠有效值！</div>
+  <p class="p-desc">用正弦有效值刻度的均值电压表测量正弦波、方波和三角波，读数都为1V，三种信号波形的有效值各为多少？</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>正弦波：</b>因为表是按正弦有效值刻度的，测正弦波时读数=有效值= <b>1V</b></div>
+      <div class="step"><b>方波：</b><br>Ū = A/K<sub>F~</sub> = 1/1.11 = 0.9V（先求平均值）<br>U = Ū·K<sub>F方</sub> = 0.9×1 = <b>0.9V</b></div>
+      <div class="step"><b>三角波：</b><br>Ū = A/K<sub>F~</sub> = 1/1.11 = 0.9V<br>U = Ū·K<sub>F三角</sub> = 0.9×1.15 = <b>1.04V</b></div>
+      <div class="step"><b>💡 关键思维：</b>非正弦波时，读数A只是刻度值，不是真实有效值！必须通过"反推平均值→再乘真实波形因数"来换算。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第2题：给波形图求三种表的读数</div>
+  <div class="k-tags"><span class="k-tag">均值/峰值/有效值电压表</span><span class="k-tag">读数换算</span><span class="k-tag">波形识别</span></div>
+  <div class="k-hint">先判断波形→写出U<sub>P</sub>→U→Ū关系链→再按各表刻度反推读数：均值表读数=Ū×1.11，峰值表读数=U<sub>P</sub>/√2，有效值表读数=U。</div>
+  <p class="p-desc">(a)图为全波整流正弦波，峰值4V；(b)图为三角波，峰值4V。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>(a)全波整流正弦波，峰值4V：</b><br>有效值 U = U<sub>P</sub>/K<sub>P~</sub> = 4/√2 = 2.828V<br>三种表的读数都是 <b>2.828V</b>（因为是正弦波，三种表读数都等于有效值）</div>
+      <div class="step"><b>(b)三角波，峰值4V：</b><br>U<sub>P</sub>=4V → U=U<sub>P</sub>/K<sub>P三角</sub>=4/1.73=2.309V → Ū=U/K<sub>F三角</sub>=2.309/1.15=2V<br>有效值电压表读数 = <b>2.309V</b><br>峰值电压表读数 = U<sub>P</sub>/K<sub>P~</sub> = 4/1.414 = <b>2.828V</b><br>均值电压表读数 = Ū×K<sub>F~</sub> = 2×1.11 = <b>2.22V</b></div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第3题：数字电压表分辨力与不确定度</div>
+  <div class="k-tags"><span class="k-tag">DVM分辨力</span><span class="k-tag">量程选择</span><span class="k-tag">B类标准不确定度</span><span class="k-tag">满度误差</span></div>
+  <div class="k-hint">"1个字"的值由显示位数+量程决定。量程越接近被测值，满度误差占比越小→不确定度越小。分辨力=最小量程下末位±1对应的电压。</div>
+  <p class="p-desc">乙表最大显示19999（4½位），最小量程200mV。（2）求分辨力；（3）用2V和20V档测1.56V，基本误差ΔU=±(0.05%U<sub>x</sub>+3个字)，求标准不确定度。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>分辨力：</b>4½位，200mV量程最大显示199.99mV，分辨力 = <b>0.01mV</b></div>
+      <div class="step"><b>2V档测1.56V：</b><br>ΔU = ±(0.05%×1.56+3×0.0001) = ±(0.00078+0.0003) = ±0.00108V<br>u₁ = ΔU/√3 = 0.00108/√3 = <b>0.62mV</b><br>u₁<sub>rel</sub> = 0.62mV/1.56V×100% = <b>0.040%</b></div>
+      <div class="step"><b>20V档测1.56V：</b><br>ΔU = ±(0.05%×1.56+3×0.001) = ±(0.00078+0.003) = ±0.00378V<br>u₂ = 0.00378/√3 = <b>2.2mV</b><br>u₂<sub>rel</sub> = 2.2mV/1.56V×100% = <b>0.14%</b></div>
+      <div class="step"><b>💡 结论：</b>2V档不确定度(0.040%)远小于20V档(0.14%)——量程越接近被测值，满度误差影响越小！</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第4题：逐次逼近ADC转换过程（期中考试同类题）</div>
+  <div class="k-tags"><span class="k-tag">逐次逼近比较式DVM</span><span class="k-tag">SAR寄存器</span><span class="k-tag">二分法</span><span class="k-tag">D/A转换</span></div>
+  <div class="k-hint">核心：U<sub>o</sub>=(U<sub>ref</sub>/2<sup>n</sup>)Σa<sub>i</sub>·2<sup>i</sup>。从最高位开始逐位置1→U<sub>o</sub>&lt;U<sub>x</sub>保持1，U<sub>o</sub>&gt;U<sub>x</sub>置0→n位ADC需n+1个时钟脉冲。</div>
+  <p class="p-desc">8位ADC，U<sub>ref</sub>=2.56V，测U<sub>x</sub>=2.332V，完成转换表格。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">这与期中考试第五题完全同类（4位ADC，U<sub>ref</sub>=10V，U<sub>x</sub>=8.5V）。核心流程：从最高位开始逐位置1→计算D/A输出→比较决定保留还是清零。答案是<b>11101001</b>（对应模拟量约2.33V）。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第5题：双斜积分式DVM计算</div>
+  <div class="k-tags"><span class="k-tag">双斜积分式DVM</span><span class="k-tag">U<sub>x</sub>=(N₂/N₁)·U<sub>ref</sub></span></div>
+  <div class="k-hint">核心公式U<sub>x</sub>=(N₂/N₁)×U<sub>ref</sub>，其中N₁=T₁×f<sub>c</sub>（定时积分计数值）。N₂正比于U<sub>x</sub>，RC参数在两次积分中约掉，所以对元件精度要求低。</div>
+  <p class="p-desc">U<sub>ref</sub>=10V，T₁=1ms，f<sub>c</sub>=10MHz，N₂=5600，求U<sub>x</sub>。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>解：</b>N₁ = T₁×f<sub>c</sub> = 0.001×10×10⁶ = 10000<br>U<sub>x</sub> = (N₂/N₁)×U<sub>ref</sub> = (5600/10000)×10 = <b>5.6V</b></div>
+    </div>
+  </details>
+</div>
+</div>
+
+<!-- ==================== 第3章 ==================== -->
+<div class="section" id="s3">
+<h2>第3章 时间和频率的测量</h2>
+
+<div class="callout callout-info">
+  <b>📌 大题重点</b>
+  电子计数器测频/测周（原理框图+波形图+误差） · 中界频率 · 频率比测量 · 光电编码器测速
+</div>
+
+<h3>3.1 基本概念</h3>
+<table>
+  <tr><th>概念</th><th>定义</th></tr>
+  <tr><td><b>时刻</b></td><td>连续流逝时间中的一个时点</td></tr>
+  <tr><td><b>时间间隔</b></td><td>两个时刻之间的间隔</td></tr>
+  <tr><td><b>周期 T</b></td><td>周期现象出现一次所经历的时间</td></tr>
+  <tr><td><b>频率 f</b></td><td>f = 1/T，单位Hz</td></tr>
+</table>
+
+<h3>3.2 电子计数器测频</h3>
+
+<h4>测频原理框图</h4>
+<pre style="background:#f1f5f9;padding:12px 16px;border-radius:6px;font-size:0.93em;">
+被测信号f<sub>x</sub> → [放大整形] → 计数脉冲 → [主门] → [计数器] → [译码显示]
+晶振f<sub>0</sub> → [分频器] → 门控信号(闸门时间T)
+</pre>
+
+<div class="formula">f<sub>x</sub> = N / T（T为闸门时间，N为计数值）</div>
+
+<h4>测频误差</h4>
+<div class="formula">Δf<sub>x</sub>/f<sub>x</sub> = ΔN/N − ΔT/T</div>
+
+<table>
+  <tr><th>误差来源</th><th>含义</th><th>最大相对值</th></tr>
+  <tr><td><b>量化误差(±1误差)</b></td><td>计数器只能计整数脉冲+主门启闭时刻随机</td><td>±1/N = ±1/(T·f<sub>x</sub>)</td></tr>
+  <tr><td><b>标准频率误差</b></td><td>晶振频率不准确</td><td>Δf<sub>0</sub>/f<sub>0</sub>（通常可忽略）</td></tr>
+</table>
+
+<div class="formula">|Δf<sub>x</sub>/f<sub>x</sub>| ≈ ± 1/(T·f<sub>x</sub>)</div>
+
+<p><b>减小测频误差</b>：增大闸门时间T（在计数器不溢出前提下）</p>
+
+<h3>3.3 电子计数器测周</h3>
+
+<div class="formula">T<sub>x</sub> = N·T<sub>0</sub>' / n = N·N<sub>0</sub>·T<sub>0</sub> / n</div>
+
+<p>测周误差除量化误差和标准频率误差外，还可能有<b>触发误差</b>（非矩形波+噪声导致整形电路提前触发）。</p>
+
+<p><b>减小测周误差</b>：减小时标信号周期、增大周期倍乘系数n。</p>
+
+<h3>3.4 中界频率——测频还是测周？</h3>
+
+<div class="formula">f<sub>M</sub> = n<sub>max</sub> / (T<sub>max</sub> · T'<sub>min</sub>) = n<sub>max</sub> · f<sub>max</sub> · F<sub>min</sub></div>
+
+<table>
+  <tr><th>条件</th><th>选择方法</th><th>原因</th></tr>
+  <tr><td>f<sub>x</sub> > f<sub>M</sub></td><td style="color:#059669"><b>测频法</b></td><td>频率高时N大，量化误差小</td></tr>
+  <tr><td>f<sub>x</sub> < f<sub>M</sub></td><td style="color:#dc2626"><b>测周法</b></td><td>频率低时测周量化误差更小</td></tr>
+</table>
+
+<div class="analogy">
+  <div class="title">🧠 类比：中界频率 = 选择尺子还是秒表</div>
+  <p>测高频 = 用<b>闸门(时间T)</b>去量频率——就像拿一把固定长度的尺子去量波浪——波浪越密（频率越高），在一个尺子长度里包含的波峰越多，数得越准。<br>
+  测低频 = 用<b>被测信号的周期</b>去量时钟脉冲——就像拿一个低频波浪的宽度去装高频时钟脉冲。<br>
+  <b>中界频率</b>是两把"尺子"精度相等的分界点——高于它用测频，低于它用测周。</p>
+</div>
+
+<h3>3.5 频率比测量</h3>
+<div class="formula">f<sub>A</sub> / f<sub>B</sub> = T<sub>B</sub> / T<sub>A</sub> = N</div>
+<p>高频接A通道（计数脉冲），低频接B通道（门控）。</p>
+
+<h3>3.6 光电编码器测转速</h3>
+<div class="formula">n = 60N / (t·m) （转/分）</div>
+<p>N：t秒内脉冲数，m：码盘一圈反射条数。</p>
+<p><b>转向判断</b>：A、B两路传感器相位差90°，正转时A超前B 90°，反转时B超前A 90°。</p>
+</div>
+
+<!-- ==================== 第3章作业 ==================== -->
+<div class="section" id="s3-hw">
+<h2>📝 第3章 重点作业题精讲</h2>
+
+<div class="problem">
+  <div class="p-title">作业第1题：测频/测周/测频率比的异同（简答题）</div>
+  <div class="k-tags"><span class="k-tag">电子计数器</span><span class="k-tag">测频原理</span><span class="k-tag">测周原理</span><span class="k-tag">频率比</span></div>
+  <div class="k-hint">测频：高频信号→A通道(计数)，晶振→B通道(门控)；测周：被测信号→B通道(门控)，晶振→A通道(计数)。本质都是"低频控门，高频计数"。</div>
+  <p class="p-desc">简述电子计数器测频率与测周期、测频与测频率比的异同。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>相同点：</b>都是频率较低的信号做门控信号，频率较高的信号做计数脉冲，在主门开启时间内计数。</div>
+      <div class="step"><b>不同点：</b><br>测频——被测信号接A通道（计数脉冲），晶振接B通道（门控），适合测高频。<br>测周——被测信号接B通道（门控），晶振接A通道（计数脉冲），适合测低频。<br>测频率比——高频信号接A通道（计数脉冲），低频信号接B通道（门控），计数器直接显示比值N。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第2题：测频/测周的误差来源与减小方法（简答题重点！）</div>
+  <div class="k-tags"><span class="k-tag">量化误差</span><span class="k-tag">标准频率误差</span><span class="k-tag">触发误差</span><span class="k-tag">误差减小方法</span></div>
+  <div class="k-hint">测频误差：量化误差+标准频率误差。测周误差：量化误差+标准频率误差+<b>触发误差</b>（测周特有，非矩形波+噪声→整形电路提前触发）。减小量化→扩大闸门/周期倍乘；减小标准频率→提高晶振准确度；减小触发→周期倍乘。</div>
+  <p class="p-desc">电子计数器在测频率和周期时存在哪些主要误差？如何减小这些误差？</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>测频主要误差：</b>①量化误差（±1误差）——<b>扩大主门时间T</b>；②标准频率误差——提高晶振频率准确度和稳定度。</div>
+      <div class="step"><b>测周主要误差：</b>①量化误差——<b>周期倍乘法扩大主门时间</b>（增大n）；②标准频率误差——提高晶振准确度；③<b>触发误差</b>（测周特有！非矩形波+噪声干扰→整形电路提前触发→周期与实际有偏差）——也通过周期倍乘法扩大主门时间来减小。</div>
+      <div class="step"><b>💡 得分关键：</b>测周比测频多一个"触发误差"来源——这是简答题最容易遗忘的得分点！</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第3题：不同闸门时间下量化误差的变化</div>
+  <div class="k-tags"><span class="k-tag">量化相对误差</span><span class="k-tag">闸门时间T</span><span class="k-tag">±1误差</span></div>
+  <div class="k-hint">|ΔN/N|≈1/(T·f_x)。T越大→计数值N越大→相对误差越小。闸门时间缩小100倍，误差放大100倍——成反比关系。</div>
+  <p class="p-desc">用一个6位电子计数器测量频率为2000Hz的信号频率，试计算当闸门时间T分别为1s、0.1s和10ms时，由±1误差产生的测频误差。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">T=1s时：|ΔN/N| = 1/(2000×1) = <b>±0.05%</b></div>
+      <div class="step">T=0.1s时：|ΔN/N| = 1/(2000×0.1) = <b>±0.5%</b></div>
+      <div class="step">T=10ms时：|ΔN/N| = 1/(2000×0.01) = <b>±5%</b></div>
+      <div class="step"><b>💡 规律：</b>T缩小10倍→误差放大10倍（成反比）。闸门时间越短，量化误差越大。这就是为什么测频时要尽量选大的闸门时间。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第4题：测频vs测周的误差对比——决定用哪种方法</div>
+  <div class="k-tags"><span class="k-tag">量化误差对比</span><span class="k-tag">中界频率</span><span class="k-tag">测频/测周选择</span></div>
+  <div class="k-hint">判断标准：先算中界频率f<sub>M</sub>，f<sub>x</sub>&gt;f<sub>M</sub>→测频，f<sub>x</sub>&lt;f<sub>M</sub>→测周。量化误差公式：测频|Δf<sub>x</sub>/f<sub>x</sub>|≈1/(T·f<sub>x</sub>)，测周|ΔT<sub>x</sub>/T<sub>x</sub>|≈T<sub>s</sub>·f<sub>x</sub>。</div>
+  <p class="p-desc">测量一个频率为200Hz的信号频率，采用测频法（闸门时间T＝1s）和测周法（时标信号的周期N<sub>0</sub>T<sub>0</sub>＝0.1μs）两种方法，分别计算由±1误差引起的测量误差。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>测频法：</b>|ΔN/N| = 1/(200×1) = <b>±0.5%</b></div>
+      <div class="step"><b>测周法：</b>|ΔN/N| = T<sub>s</sub>×f<sub>x</sub> = 0.1×10<sup>-6</sup>×200 = <b>±0.002%</b></div>
+      <div class="step"><b>结论：</b>200Hz低于中界频率，测周法误差(0.002%)远小于测频法(0.5%)——<b>差了250倍！</b>应用测周法。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第5题：闸门时间的确定——满足量化误差量级要求</div>
+  <div class="k-tags"><span class="k-tag">闸门时间计算</span><span class="k-tag">量化误差</span><span class="k-tag">标准频率误差</span><span class="k-tag">量级要求</span></div>
+  <div class="k-hint">要求"低一个量级"=量化误差≤标准频率误差/10。由1/(T·f<sub>x</sub>)≤1×10<sup>-6</sup>→T≥1/(f<sub>x</sub>×10<sup>-6</sup>)。频率降低→同样T下误差线性增大。</div>
+  <p class="p-desc">利用电子计数器测频，已知内部晶振频率f<sub>c</sub>=1MHz，Δf<sub>c</sub>/f<sub>c</sub>＝±1×10<sup>-7</sup>，被测频率f<sub>x</sub>=100kHz。若要求量化相对误差比标准频率误差低一个量级（即为±1×10<sup>-6</sup>），则闸门时间应取多大？若f<sub>x</sub>=1kHz且闸门时间保持不变，上述要求能否满足？</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>f<sub>x</sub>=100kHz时：</b>1/(T×100×10<sup>3</sup>) ≤ 1×10<sup>-6</sup> → T ≥ 1/(10<sup>5</sup>×10<sup>-6</sup>) = <b>10s</b></div>
+      <div class="step"><b>f<sub>x</sub>=1kHz，T=10s时：</b>|ΔN/N| = 1/(10<sup>3</sup>×10) = <b>±1×10<sup>-4</sup></b> &gt; 1×10<sup>-6</sup>，<b>不满足要求</b>（大了100倍）。</div>
+      <div class="step"><b>💡 深层理解：</b>频率从100kHz降到1kHz（降低100倍），同样10s闸门下量化误差也从10<sup>-6</sup>放大到10<sup>-4</sup>。低频时测频法天然精度差→应改用测周法。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第6题：测周法误差计算（含触发误差讨论）</div>
+  <div class="k-tags"><span class="k-tag">测周误差</span><span class="k-tag">周期倍乘</span><span class="k-tag">量化+标准频率+触发</span></div>
+  <div class="k-hint">测周总误差=|ΔT<sub>x</sub>/T<sub>x</sub>|=T<sub>c</sub>/(m·T<sub>x</sub>)+|Δf<sub>c</sub>/f<sub>c</sub>|+触发误差。量化误差占主导(10<sup>-4</sup>)，标准频率误差可忽略(10<sup>-8</sup>)。周期倍乘m越大→量化误差越小。</div>
+  <p class="p-desc">用电子计数器测周法测量信号的周期，晶振频率为10MHz，其相对误差Δf<sub>c</sub>/f<sub>c</sub>=±5×10<sup>-8</sup>，倍乘系数m取为100，求测量被测信号周期T<sub>x</sub>＝10μs时的测量误差。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">T<sub>c</sub>=1/f<sub>c</sub>=0.1μs，忽略触发误差：|ΔT<sub>x</sub>/T<sub>x</sub>| = ±(T<sub>c</sub>/(m·T<sub>x</sub>)+|Δf<sub>c</sub>/f<sub>c</sub>|) = ±(0.1/(100×10)+5×10<sup>-8</sup>) = ±(1×10<sup>-4</sup>+5×10<sup>-8</sup>) ≈ <b>±1×10<sup>-4</sup></b></div>
+      <div class="step"><b>💡 观察：</b>量化误差(10<sup>-4</sup>)远大于标准频率误差(5×10<sup>-8</sup>)，是测周误差的绝对主导。若信号含噪声或非矩形，还需叠加触发误差。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">作业第7题：中界频率计算</div>
+  <div class="k-tags"><span class="k-tag">中界频率公式</span><span class="k-tag">测频/测周精度分界</span></div>
+  <div class="k-hint">f<sub>M</sub>=√[n<sub>max</sub>/(T<sub>max</sub>·T'<sub>min</sub>)]=√[n<sub>max</sub>·f<sub>max</sub>·F<sub>min</sub>]。中界频率是测频法和测周法精度相等时的频率分界线。f<sub>x</sub>高于f<sub>M</sub>→测频，低于f<sub>M</sub>→测周。</div>
+  <p class="p-desc">某电子计数器测频的闸门时间为1s，测周时倍乘系数m最大为10000，时标信号最高频率为10MHz，求中界频率。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">f<sub>M</sub> = √[n<sub>max</sub>/(T<sub>max</sub>·T<sub>s</sub>)] = √[10000/(1×0.1×10<sup>-6</sup>)] = √[10<sup>11</sup>] = <b>3.16×10<sup>5</sup>Hz = 316kHz</b></div>
+      <div class="step"><b>💡 注意：</b>中界频率的公式有多种变体——f<sub>M</sub>=√[n<sub>max</sub>/(T<sub>max</sub>·T'<sub>min</sub>)]=√[n<sub>max</sub>·f<sub>max</sub>·F<sub>min</sub>]，本质相同，根据题目给什么参数选最方便的形式。</div>
+    </div>
+  </details>
+</div>
+</div><!-- ==================== 第4章 ==================== -->
+<div class="section" id="s4">
+<h2>第4章 示波测量技术</h2>
+
+<div class="callout callout-info">
+  <b>📌 大题重点</b>
+  LCD结构与原理 · 数字存储示波器五大模块（输入电路、采样、触发、时基、存储、显示） · 性能指标
+</div>
+
+<h3>4.1 数字存储示波器（DSO）基本组成</h3>
+<pre style="background:#f1f5f9;padding:12px 16px;border-radius:6px;font-size:0.93em;">
+输入电路 → 采样与存储 → 处理器 → 显示
+              ↑
+        触发和时基电路
+</pre>
+
+<h4>模块① 输入电路</h4>
+<pre style="background:#f1f5f9;padding:8px 16px;border-radius:6px;font-size:0.93em;">
+探极 → 输入耦合(DC/AC/GND) → 衰减器 → 前置放大器 → 抗混叠滤波器
+</pre>
+<table>
+  <tr><th>组件</th><th>作用</th></tr>
+  <tr><td><b>探极(探头)</b></td><td>探测信号+阻抗匹配。无源(1X/10X)、有源(1:1)。无源探极<b>必须补偿</b></td></tr>
+  <tr><td><b>输入耦合</b></td><td>DC：全信号；AC：隔直通交；GND：接地校准</td></tr>
+  <tr><td><b>衰减器</b></td><td>阻容分压电路，R₁C₁=R₂C₂时<b>分压比与频率无关</b></td></tr>
+  <tr><td><b>抗混叠滤波器</b></td><td>低通滤波，截止频率≤f<sub>s</sub>/2，防止频谱混叠</td></tr>
+</table>
+
+<h4>模块② 触发与时基</h4>
+<table>
+  <tr><th>参数</th><th>选项/说明</th></tr>
+  <tr><td><b>触发源</b></td><td>内触发(INT)、外触发(EXT)、电源触发(LINE)</td></tr>
+  <tr><td><b>触发类型</b></td><td><b>边沿触发</b>（最常用）、脉宽触发、矮脉冲触发、视频触发</td></tr>
+  <tr><td><b>触发模式</b></td><td>Auto（总显示）、Normal（满足条件才显示）、Single（只捕获一次）</td></tr>
+  <tr><td><b>触发电平</b></td><td>触发点对应的电压瞬时值</td></tr>
+  <tr><td><b>触发极性</b></td><td>上升沿(+)/下降沿(−)</td></tr>
+</table>
+
+<h4>模块③ 采样与存储</h4>
+
+<p><b>奈奎斯特采样定理</b>：f<sub>s</sub> ≥ 2f<sub>c</sub>（实际取5~10倍）</p>
+
+<table>
+  <tr><th>采样方式</th><th>适用信号</th><th>特点</th></tr>
+  <tr><td><b>实时采样</b></td><td>任何信号（单次、非周期、周期）</td><td>等间隔逐点采，对ADC速率要求高</td></tr>
+  <tr><td><b>等效采样</b></td><td><b>仅周期信号</b></td><td>顺序/随机采样，降低ADC速率要求</td></tr>
+</table>
+
+<p><b>量化</b>：n位双极性ADC，量化间隔 = 2U<sub>ref</sub>/2<sup>n</sup> = U<sub>ref</sub>/2<sup>n−1</sup></p>
+<p><b>采集存储器</b>：环形FIFO，容量 = 屏幕水平方向总像素点数</p>
+
+<div class="analogy">
+  <div class="title">🧠 类比：采样 = 拍照 vs 摄像</div>
+  <p><b>实时采样</b> = 高速连拍——在信号的一次出现中就拍足够多张照片，任何信号都能抓。<br>
+  <b>等效采样</b> = 拍周期性表演——每次表演只拍一张（在不同时刻），拍很多次后拼出完整动作。只能拍重复出现的周期信号。<br>
+  <b>频谱混叠</b> = 车轮效应——电影里车轮转得比帧率快时，看起来像在倒转。采样不够快就分不清高频和低频。</p>
+</div>
+
+<h4>模块④ 预触发与延迟触发</h4>
+<table>
+  <tr><th>功能</th><th>说明</th></tr>
+  <tr><td><b>预触发</b></td><td>触发前已开始采集存储→可显示触发点<b>之前</b>的波形（DSO独有优势）</td></tr>
+  <tr><td><b>延迟触发</b></td><td>显示起点在触发点<b>之后</b>→观察触发后特定位置的细节</td></tr>
+</table>
+
+<h4>模块⑤ 显示——LCD液晶显示器原理</h4>
+
+<div class="analogy">
+  <div class="title">🧠 类比：LCD显示 = 百叶窗调光</div>
+  <p><b>背光光源</b> = 太阳（提供光线）<br>
+  <b>液晶分子</b> = 百叶窗叶片——不加电压时扭转90°（窗开），加电压时不扭转（窗关）<br>
+  <b>偏光片</b> = 两道互相垂直的栅栏——光必须扭90°才能通过第二道栅栏<br>
+  <b>TFT</b> = 每个窗户的电动开关<br>
+  <b>三原色(RGB)</b> = 三个窗户分别贴红/绿/蓝玻璃纸——调节各窗的开度混出不同颜色<br>
+  液晶自己<b>不发光</b>，它只是控制光线的通过率！</p>
+</div>
+
+<h4>性能指标汇总</h4>
+<table>
+  <tr><th>指标</th><th>公式</th></tr>
+  <tr><td>模拟带宽</td><td>BW ≈ f<sub>H</sub>（-3dB处上限频率）</td></tr>
+  <tr><td>上升时间</td><td>t<sub>R</sub> ≈ 0.35 / f<sub>H</sub></td></tr>
+  <tr><td>单次存储带宽</td><td>B = f<sub>smax</sub>/N（点显示N=25，线性插值N=10，正弦插值N=4）</td></tr>
+  <tr><td>采样频率</td><td>f<sub>s</sub> = 每格采样点数 / (t/div)</td></tr>
+  <tr><td>采集时间</td><td>= 存储容量 ÷ 采样频率 = 水平总格数 × (t/div)</td></tr>
+  <tr><td>偏转因数</td><td>D<sub>y</sub> = U<sub>y</sub>/y (V/div)</td></tr>
+  <tr><td>时基因数</td><td>D<sub>t</sub> = t/x (s/div)</td></tr>
+  <tr><td>垂直分辨力</td><td>取决于ADC位数，如8位ADC+8V满度→31mV</td></tr>
+  <tr><td>波形捕获率</td><td>= 1/(采样时间+死区时间) (wfms/s)</td></tr>
+</table>
+
+<div class="callout callout-tip">
+  <b>💡 带宽选择原则</b>
+  通常选带宽为信号最高频率的<b>5倍</b>的示波器进行测量，以保证测量精度。
+</div>
+</div>
+
+<!-- ==================== 第4章作业 ==================== -->
+<div class="section" id="s4-hw">
+<h2>📝 第4章 重点作业题精讲</h2>
+
+<div class="problem">
+  <div class="p-title">第三题：顺序采样点间时间间隔</div>
+  <div class="k-tags"><span class="k-tag">顺序采样</span><span class="k-tag">等效采样</span><span class="k-tag">延迟时间间隔</span></div>
+  <div class="k-hint">顺序采样每隔mT+t采一点（m个周期+延迟t）。两个采样点间时间间隔=mT+t，n个点间=(mT+t)·(n−1)。这是等效采样的核心时间关系。</div>
+  <p class="p-desc">用非实时顺序采样的示波器观测波形时，如果被测信号的周期为T，延迟时间间隔为t，每经过m个周期采样一点（其中m为正整数），问在显示器上采用点显示时，n个采样点间的时间间隔应为多少？</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">2个采样点之间的时间间隔：<b>mT + t</b></div>
+      <div class="step">n个采样点之间的时间间隔：<b>(mT + t)·(n − 1)</b></div>
+      <div class="step"><b>💡 理解：</b>每经过m个完整周期(避开同一位置)+延迟t→采到不同相位的点。多次采样后拼出完整波形，这就是等效采样的本质。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">第四题：预触发存储器的写时钟关闭时机</div>
+  <div class="k-tags"><span class="k-tag">预触发</span><span class="k-tag">采集存储器FIFO</span><span class="k-tag">触发点位置</span><span class="k-tag">存储深度</span></div>
+  <div class="k-hint">触发点将一屏数据分为"触发前"和"触发后"两部分。触发点在屏幕1/10处→触发前:触发后=1:9→触发后需3.6K个数据。触发点在中央→各2K。</div>
+  <p class="p-desc">某数字存储示波器采集存储了4K个数据，在波形不被横向拉宽时这些数据刚好供一屏显示。单次触发时，在下列几种情况下，存储器写时钟应于触发后何时关闭？(1)触发点在靠屏幕前端1/10处（触发前:触发后=1:9）；(2)触发点在屏幕中央。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>(1) 触发点在屏幕1/10处：</b>触发后需继续采集总容量的9/10，即4K×0.9=<b>3.6K</b>个数据后关闭写时钟。</div>
+      <div class="step"><b>(2) 触发点在屏幕中央：</b>触发后需继续采集总容量的1/2，即4K×0.5=<b>2K</b>个数据后关闭写时钟。</div>
+      <div class="step"><b>💡 关键理解：</b>环形FIFO在触发前已不断写入，触发时刻标记位置，触发后继续写满剩余空间。触发点越靠左→触发后可写空间越大。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">选择题重点回顾</div>
+  <div class="k-tags"><span class="k-tag">LCD原理</span><span class="k-tag">采样方式</span><span class="k-tag">ADC</span><span class="k-tag">混叠</span><span class="k-tag">存储带宽</span></div>
+  <div class="k-hint">核心辨析：液晶不发光(背光源发光)；等效采样仅适用于周期信号；混叠因采样频率过低(非过高)；垂直分辨率取决于ADC位数；周期信号存储带宽不能超过模拟带宽。</div>
+  <p class="p-desc">第4章选择题×6 + 判断题×6 重点回顾。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">LCD光源：液晶本身<b>不发光</b>，靠<b>背光光源</b>提供光线。</div>
+      <div class="step">不通电时液晶分子：将光线传播方向<b>扭转90度</b>。</div>
+      <div class="step">单次瞬态信号：必须用<b>实时采样</b>（等效采样仅适用于周期信号）。</div>
+      <div class="step">顺序/随机采样：都要求信号是<b>周期性的或重复的</b>。</div>
+      <div class="step">垂直分辨率：由<b>ADC的位数</b>决定。</div>
+      <div class="step">混叠：是因为采样频率<b>过低</b>（不是过高），导致高频与低频重叠。</div>
+      <div class="step">周期信号存储带宽：<b>不能</b>超过模拟带宽（判断题×）。</div>
+      <div class="step">A/D转换时输入信号变化→需加<b>采样保持器</b>（判断题√）。</div>
+      <div class="step">预触发功能需要在触发前让采集存储器<b>不断循环写入</b>（判断题√）。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">第五题：存储深度与采样率</div>
+  <div class="k-tags"><span class="k-tag">存储深度</span><span class="k-tag">采样率</span><span class="k-tag">时基因数</span></div>
+  <div class="k-hint">核心公式：存储深度 = 采样率 × 时基因数 × 水平格数。大存储深度=慢时基下也能保持高采样率，避免波形失真。</div>
+  <p class="p-desc">A、B两台DSO，最高采样率均为200MSa/s，水平方向10div。A存储深度1K，B存储深度1M。时基因数1ms/div时，求各自采样率。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step">由公式：存储深度 = 采样率 × (t/div) × 水平div数</div>
+      <div class="step">A：f<sub>sA</sub> = 1K / (0.001×10) = <b>100KSa/s</b></div>
+      <div class="step">B：f<sub>sB</sub> = 1M / (0.001×10) = <b>100MSa/s</b></div>
+      <div class="step"><b>💡 结论：</b>在慢时基（1ms/div）下，A由于存储深度小，无法维持高采样率（降到100KSa/s），而B可以保持100MSa/s。大存储深度的重要性在此体现。</div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">第六题：存储带宽与垂直分辨力综合计算</div>
+  <div class="k-tags"><span class="k-tag">有效存储带宽</span><span class="k-tag">垂直分辨力</span><span class="k-tag">ADC位数</span><span class="k-tag">存储容量</span></div>
+  <div class="k-hint">存储带宽B=f<sub>smax</sub>/N（线性插值N=10，正弦插值N=4，点显示N=25）。垂直分辨力=U<sub>ref</sub>/2<sup>n</sup>。存储容量需≥每屏总采样点数=每格点数×水平格数。</div>
+  <p class="p-desc">8位ADC，输入范围0~5V，线性插值显示，时基因数范围50ns/div~50s/div，水平10格，每格400采样点。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>有效存储带宽：</b><br>f<sub>smax</sub> = 400 / (50×10⁻⁹) = 8×10⁹ Sa/s<br>线性插值N=10，B = f<sub>smax</sub>/10 = <b>800MHz</b></div>
+      <div class="step"><b>垂直分辨力：</b>5/2⁸ = <b>0.0195V</b></div>
+      <div class="step"><b>采集存储器位数：</b>存储容量 = 400×10 = 4000，2ⁿ≥4000，n≥12，取<b>12位</b></div>
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <div class="p-title">第七题：示波器读波形计算（经典题型）</div>
+  <div class="k-tags"><span class="k-tag">偏转因数</span><span class="k-tag">时基因数</span><span class="k-tag">探头衰减</span><span class="k-tag">波形读取</span></div>
+  <div class="k-hint">U<sub>p-p</sub>=D<sub>y</sub>×波形格数×探头衰减倍数。T=D<sub>t</sub>×一个周期的水平格数。f=1/T。显示N个周期→总时间=N×T→时基因数=总时间/水平格数。</div>
+  <p class="p-desc">D<sub>y</sub>=0.2V/cm，水平10cm，10:1探头，波形高6cm，时基因数0.05ms/cm。</p>
+  <details>
+    <summary></summary>
+    <div class="steps-wrap">
+      <div class="step"><b>峰峰值：</b>U<sub>p-p</sub> = D<sub>y</sub>×h×k = 0.2×6×10 = <b>12V</b>（注意乘探头衰减倍数）</div>
+      <div class="step"><b>频率：</b>T = D<sub>t</sub>×x = 0.05×(10/2) = 0.25ms，f = 1/T = <b>4kHz</b>（x为一个周期的水平格数）</div>
+      <div class="step"><b>显示10个周期：</b>总时间 = 10×0.25 = 2.5ms，D<sub>t</sub> = 2.5/10 = <b>0.25ms/cm</b></div>
+    </div>
+  </details>
+</div>
+</div>
+
+<!-- ==================== 第5章 ==================== -->
+<div class="section" id="s5">
+<h2>第5章 频域测量技术</h2>
+
+<div class="callout callout-info">
+  <b>📌 大题重点</b>
+  外差式频谱分析仪结构框图及测量原理 · 模拟/数字频谱仪的应用测量范围
+</div>
+
+<h3>5.1 时域与频域的关系</h3>
+<p>同一个信号，时域看波形，频域看频谱（幅度谱+相位谱），通过<b>傅里叶变换</b>联系。</p>
+
+<div class="analogy">
+  <div class="title">🧠 类比：频谱分析 = 分光棱镜</div>
+  <p>白光通过棱镜分解成七色光——白光=时域信号（混合在一起），七色光=频谱（各个频率分量分开显示）。<br>
+  频谱分析仪就是电子信号的"棱镜"——它把一个复杂的电信号拆分成各个频率分量，分别显示每个分量的强度。</p>
+</div>
+
+<h3>5.2 外差式频谱分析仪（本章最重点）</h3>
+
+<h4>结构框图</h4>
+<pre style="background:#f1f5f9;padding:12px 16px;border-radius:6px;font-size:0.93em;">
+输入f<sub>in</sub> → [混频器] → [中频放大器f<sub>M</sub>] → [检波器] → [Y放大器] → 显示器
+              ↑                                              ↑
+        本地振荡器f<sub>LO</sub>                            [扫描发生器] → [X放大器]
+</pre>
+
+<h4>工作原理</h4>
+<div class="formula">f<sub>out</sub> = f<sub>LO</sub> ± f<sub>in</sub></div>
+<p>中频放大器的中心频率固定为f<sub>M</sub>，它<b>只放大频率等于f<sub>M</sub>的信号</b>（滤波+放大）。</p>
+<p>本地振荡器f<sub>LO</sub>在某范围内扫描变化。当满足：</p>
+<div class="formula">f<sub>LO</sub> − f<sub>in</sub> = f<sub>M</sub>（即f<sub>LO</sub> = f<sub>M</sub> + f<sub>in</sub>）</div>
+<p>时，该频率分量通过中放，在显示器上显示对应幅度。扫描发生器同时控制LO频率和X轴位置。</p>
+
+<div class="analogy">
+  <div class="title">🧠 类比：外差式频谱仪 = 收音机扫台</div>
+  <p>收音机有一个固定的中频（如455kHz），你调台时其实是改变本地振荡器的频率。当LO频率 − 电台频率 = 455kHz时，那个电台就被"选中"了。<br>
+  频谱仪也是一样——它有一个固定频率的"窗户"（中频f<sub>M</sub>），通过改变LO频率来"扫"过整个频段，哪个频率分量恰好落在窗户里，它就被检测到。</p>
+</div>
+
+<h3>5.3 频谱分析仪的分类与应用范围</h3>
+<table>
+  <tr><th>类型</th><th>原理</th><th>适用频段</th></tr>
+  <tr><td>并行滤波式</td><td>多路滤波器同时工作</td><td>—</td></tr>
+  <tr><td>顺序滤波式</td><td>扫描开关依次接入滤波器</td><td>—</td></tr>
+  <tr><td>扫描式</td><td>可调带通滤波器扫频</td><td>—</td></tr>
+  <tr><td><b>外差式（模拟）</b></td><td>混频+固定中频选频</td><td><b>射频和微波频段</b></td></tr>
+  <tr><td>数字滤波式</td><td>A/D转换+数字滤波器</td><td>低频和超低频</td></tr>
+  <tr><td>FFT分析仪</td><td>A/D采集+FFT运算</td><td>低频和超低频</td></tr>
+  <tr><td>混合式（时间压缩式）</td><td>低速记录+高速重放+外差扫频</td><td>—</td></tr>
+</table>
+</div>
+
+<!-- ==================== 第7章 ==================== -->
+<div class="section" id="s7">
+<h2>第7章 自动测试系统 &amp; LabVIEW</h2>
+
+<div class="callout callout-info">
+  <b>📌 大题重点（10分LabVIEW题）</b>
+  前面板控件类型 · 基本编程结构 · 可能的出题形式：写运行结果、连线、改错
+</div>
+
+<h3>7.1 虚拟仪器（VI）概念</h3>
+<p>在通用计算机硬件平台上，用<b>LabVIEW软件</b>模块化编程，具有虚拟面板的测量系统。<b>"软件即仪器"</b>。</p>
+
+<h3>7.2 LabVIEW前面板控件</h3>
+<table>
+  <tr><th>控件类型</th><th>作用</th><th>示例</th></tr>
+  <tr><td><b>数值型</b></td><td>输入/显示数值</td><td>旋钮、数值框、转盘</td></tr>
+  <tr><td><b>布尔型</b></td><td>开关状态</td><td>按钮、指示灯</td></tr>
+  <tr><td><b>字符串型</b></td><td>文本</td><td>文本框、标签</td></tr>
+  <tr><td><b>图形</b></td><td>波形显示</td><td>波形图、图表</td></tr>
+</table>
+
+<p><b>输入控件</b>（旋钮、按钮、转盘）vs <b>显示控件</b>（图形、指示灯）</p>
+
+<h3>7.3 LabVIEW程序框图——三种基本结构</h3>
+<table>
+  <tr><th>结构</th><th>功能</th><th>关键点</th></tr>
+  <tr><td><b>While循环</b></td><td>满足条件时重复执行</td><td>至少执行一次，有停止条件端子</td></tr>
+  <tr><td><b>For循环</b></td><td>按指定次数重复执行</td><td>有计数端子N，可自动索引数组</td></tr>
+  <tr><td><b>条件结构</b></td><td>根据条件执行不同分支</td><td>类似if-else/switch，必须有默认分支</td></tr>
+</table>
+
+<div class="callout callout-warn">
+  <b>⚠️ 期中考试LabVIEW题回顾</b>
+  给出未完成的程序框图（功能：输入≥0的数，求平方根并输出），要求连线补全。四个关键连线处，每处2.5分共10分。核心是理解数据流——数据沿连线从源端子流向目标端子。
+</div>
+
+<h3>7.4 常见传感器</h3>
+<table>
+  <tr><th>物理量</th><th>传感器</th></tr>
+  <tr><td>温度</td><td>热电偶、RTD热电阻、热敏电阻</td></tr>
+  <tr><td>应变/压力</td><td>应变片、压电传感器</td></tr>
+  <tr><td>位置/位移</td><td>电位器、LVDT、光电编码器</td></tr>
+  <tr><td>流量</td><td>双头流量计、旋转流量计</td></tr>
+</table>
+
+<h3>7.5 常见总线接口</h3>
+<p>GPIB、VXI、USB-TMC、LXI、PXIe、RS-232、RS-485</p>
+</div>
+
+<!-- ==================== 公式速查 ==================== -->
+<div class="section" id="formula">
+<h2>📋 附录：重要公式速查</h2>
+
+<h3>第1章 误差与不确定度</h3>
+<table>
+  <tr><td>绝对误差</td><td>Δx = x − x₀</td></tr>
+  <tr><td>示值相对误差</td><td>γ = Δx/x × 100%</td></tr>
+  <tr><td>引用误差</td><td>γ<sub>m</sub> = Δx/x<sub>m</sub> × 100%</td></tr>
+  <tr><td>修正值</td><td>c = x₀ − x = −ε</td></tr>
+  <tr><td>算术平均值</td><td>x̄ = (1/n)Σx<sub>k</sub></td></tr>
+  <tr><td>贝塞尔公式</td><td>s(x<sub>k</sub>) = √[Σv<sub>k</sub>²/(n−1)]</td></tr>
+  <tr><td>A类标准不确定度</td><td>u<sub>A</sub>(x̄) = s(x<sub>k</sub>)/√n</td></tr>
+  <tr><td>B类（最大允差±A）</td><td>u(x) = A/√3（均匀分布）</td></tr>
+  <tr><td>B类（扩展不确定度U）</td><td>u(x) = U/k<sub>p</sub></td></tr>
+  <tr><td>合成（直接测量，互不相关）</td><td>u<sub>c</sub>(x) = √[Σ u<sub>k</sub>²(x)]</td></tr>
+  <tr><td>合成（间接测量，互不相关）</td><td>u<sub>c</sub>(y) = √[Σ (c<sub>i</sub>·u(x<sub>i</sub>))²]</td></tr>
+  <tr><td>灵敏系数</td><td>c<sub>i</sub> = ∂f/∂x<sub>i</sub></td></tr>
+  <tr><td>扩展不确定度</td><td>U = k·u<sub>c</sub>(y)，k一般取2</td></tr>
+  <tr><td>幂函数相对合成</td><td>u<sub>crel</sub>(y) = √[Σ(p<sub>i</sub>·u<sub>rel</sub>(x<sub>i</sub>))²]</td></tr>
+</table>
+
+<h3>第2章 电压测量</h3>
+<table>
+  <tr><td>波形因数</td><td>K<sub>F</sub> = U / Ū</td></tr>
+  <tr><td>波峰因数</td><td>K<sub>P</sub> = U<sub>P</sub> / U</td></tr>
+  <tr><td>均值电压表</td><td>Ū = A/K<sub>F~</sub> = A/1.11</td></tr>
+  <tr><td>峰值电压表</td><td>U<sub>P</sub> = K<sub>P~</sub>·A = √2·A</td></tr>
+  <tr><td>D/A输出</td><td>U<sub>o</sub> = (U<sub>ref</sub>/2<sup>n</sup>)Σ a<sub>i</sub>·2<sup>i</sup></td></tr>
+  <tr><td>双斜积分DVM</td><td>U<sub>x</sub> = (N₂/N₁)·U<sub>ref</sub></td></tr>
+  <tr><td>DVM基本误差</td><td>ΔU = ±(a%U<sub>x</sub> + β%U<sub>m</sub>)</td></tr>
+</table>
+
+<h3>第3章 时间频率测量</h3>
+<table>
+  <tr><td>频率周期关系</td><td>f = 1/T</td></tr>
+  <tr><td>计数器测频</td><td>f<sub>x</sub> = N/T</td></tr>
+  <tr><td>测频最大允许误差</td><td>|Δf<sub>x</sub>/f<sub>x</sub>| ≈ 1/(T·f<sub>x</sub>)</td></tr>
+  <tr><td>计数器测周</td><td>T<sub>x</sub> = N·T₀'/n</td></tr>
+  <tr><td>中界频率</td><td>f<sub>M</sub> = n<sub>max</sub>·f<sub>max</sub>·F<sub>min</sub></td></tr>
+  <tr><td>频率比</td><td>f<sub>A</sub>/f<sub>B</sub> = T<sub>B</sub>/T<sub>A</sub> = N</td></tr>
+  <tr><td>电机转速</td><td>n = 60N/(t·m) 转/分</td></tr>
+</table>
+
+<h3>第4章 示波测量</h3>
+<table>
+  <tr><td>奈奎斯特定理</td><td>f<sub>s</sub> ≥ 2f<sub>c</sub></td></tr>
+  <tr><td>模拟带宽</td><td>BW ≈ f<sub>H</sub></td></tr>
+  <tr><td>上升时间</td><td>t<sub>R</sub> ≈ 0.35/f<sub>H</sub></td></tr>
+  <tr><td>单次存储带宽</td><td>B = f<sub>smax</sub>/N</td></tr>
+  <tr><td>采样频率</td><td>f<sub>s</sub> = 每格采样点数/(t/div)</td></tr>
+  <tr><td>采集时间</td><td>= 存储容量/采样频率 = 水平格数×(t/div)</td></tr>
+  <tr><td>偏转因数</td><td>D<sub>y</sub> = U<sub>y</sub>/y (V/div)</td></tr>
+  <tr><td>时基因数</td><td>D<sub>t</sub> = t/x (s/div)</td></tr>
+  <tr><td>n位ADC量化间隔(单极性)</td><td>U<sub>ref</sub>/2<sup>n</sup></td></tr>
+  <tr><td>n位ADC量化间隔(双极性)</td><td>2U<sub>ref</sub>/2<sup>n</sup></td></tr>
+</table>
+
+<h3>第5章 频域测量</h3>
+<table>
+  <tr><td>混频器输出</td><td>f<sub>out</sub> = f<sub>LO</sub> ± f<sub>in</sub></td></tr>
+  <tr><td>外差式选频条件</td><td>f<sub>LO</sub> − f<sub>in</sub> = f<sub>M</sub></td></tr>
+</table>
+
+<h3>常见波形参数速查</h3>
+<table>
+  <tr><th>波形</th><th>K<sub>F</sub></th><th>K<sub>P</sub></th><th>备注</th></tr>
+  <tr><td>正弦波</td><td>1.11</td><td>1.414(√2)</td><td></td></tr>
+  <tr><td>方波</td><td>1.00</td><td>1.00</td><td></td></tr>
+  <tr><td>三角波</td><td>1.15</td><td>1.73(√3)</td><td></td></tr>
+</table>
+</div>
+
+<!-- ==================== 考试技巧 ==================== -->
+<div class="section" id="tips">
+<h2>💯 考试技巧提示</h2>
+
+<h3>小题注意点（填空/选择/是非）</h3>
+<ul style="line-height:2;">
+  <li>仪表准确度等级共<b>十一级</b></li>
+  <li>莱特准则：<b>n≥20 + 正态分布</b>；格拉布斯准则：<b>各种分布、各种n</b></li>
+  <li>随机误差四个性质：<b>单峰性、有界性、对称性、抵偿性</b></li>
+  <li>A类/B类是按<b>评定方法</b>分类，不是按误差性质分类（❌A类=随机误差）</li>
+  <li>B类评定已知最大允许误差→<b>均匀分布</b>，u=A/√3</li>
+  <li>波形因数K<sub>F</sub>=有效值/平均值，波峰因数K<sub>P</sub>=峰值/有效值</li>
+  <li>正弦K<sub>F</sub>=<b>1.11</b>，方波K<sub>F</sub>=<b>1</b>，三角波K<sub>F</sub>=<b>1.15</b></li>
+  <li>数字电压表"1个字"的电压值由<b>显示位数和量程</b>共同决定</li>
+  <li>逐次逼近式DVM：速度快、抗干扰差；双斜积分式DVM：速度慢、抗干扰强</li>
+  <li>DSO预触发功能：能看触发点<b>之前</b>的波形（模拟示波器做不到）</li>
+  <li>LDC液晶<b>不发光</b>，靠背光光源，通过液晶分子<b>扭转偏振光</b>控制透光率</li>
+  <li>等效采样<b>只适用于周期信号</b></li>
+  <li>中界频率以上用<b>测频法</b>，以下用<b>测周法</b></li>
+</ul>
+
+<h3>大题解题框架</h3>
+
+<div class="callout callout-tip">
+  <b>💡 不确定度计算题（6步法）</b><br>
+  ① 求最佳估计值（算术平均值+函数关系）<br>
+  ② 分析不确定度来源（逐一列出）<br>
+  ③ 评定各分量（A类用贝塞尔/极差法，B类按给定信息）<br>
+  ④ 合成（注意相关系数！互不相关用平方和开根号）<br>
+  ⑤ 求扩展不确定度（U=k·u<sub>c</sub>）<br>
+  ⑥ 报告结果（修约+完整表达）
+</div>
+
+<div class="callout callout-tip">
+  <b>💡 电压表换算题（3步法）</b><br>
+  ① 判断表类型（有效值/均值/峰值）<br>
+  ② 从读数A反推该表感知的量（有效值表U=A；均值表Ū=A/1.11；峰值表U<sub>P</sub>=√2A）<br>
+  ③ 用真实波形的K<sub>F</sub>/K<sub>P</sub>换算到有效值
+</div>
+
+<div class="callout callout-tip">
+  <b>💡 逐次逼近ADC表格题</b><br>
+  ① 写出D/A公式U<sub>o</sub>=(U<sub>ref</sub>/2<sup>n</sup>)Σa<sub>i</sub>·2<sup>i</sup><br>
+  ② 从最高位开始逐位置1<br>
+  ③ U<sub>o</sub>&lt;U<sub>x</sub>→保持1；U<sub>o</sub>&gt;U<sub>x</sub>→置0<br>
+  ④ n位ADC需n+1个时钟脉冲
+</div>
+
+<div class="callout callout-tip">
+  <b>💡 计数器误差计算题</b><br>
+  ① 先算中界频率，决定用测频还是测周<br>
+  ② 测频：|Δf<sub>x</sub>/f<sub>x</sub>|≈1/(T·f<sub>x</sub>)；测周：|ΔT<sub>x</sub>/T<sub>x</sub>|≈T₀/(n·T<sub>x</sub>)<br>
+  ③ 注意单位换算（ms→s，μs→s等）
+</div>
+
+<div class="callout callout-tip">
+  <b>💡 示波器计算题</b><br>
+  ① 峰峰值=偏转因数×波形格数×探头衰减倍数<br>
+  ② 周期=时基因数×一个周期的水平格数<br>
+  ③ 注意存储深度=采样率×时基因数×水平格数
+</div>
+
+<div class="callout callout-warn">
+  <b>⚠️ 期中考试典型错误回顾</b>
+  <ul style="margin-top:6px;">
+    <li>判断题："A类标准不确定度对应随机误差，B类对应系统误差"——<b>❌错误</b></li>
+    <li>判断题："12位逐次逼近型ADC完成一次转换需要12个时钟脉冲"——<b>❌错误</b>（需要13个，n+1）</li>
+    <li>判断题："双斜积分式DVM比逐次逼近式DVM测量速度快"——<b>❌错误</b>（双斜积分的慢）</li>
+    <li>填空题：4½位DVM最小量程200mV的分辨力是<b>0.01mV</b>（不是0.0001V）</li>
+  </ul>
+</div>
+</div>
+
+<div class="footer">
+  📐 电子测量技术 · 期末复习笔记 · 祝考试顺利！🎓
+</div>
+
+</div><!-- /container -->
+</div><!-- /main-wrap -->
+
+<script>
+// ===== Auto-number all knowledge points =====
+(function() {
+  var chap = {
+    's0':'0', 's1':'1', 's1-hw':'1', 's2':'2', 's2-hw':'2',
+    's3':'3', 's3-hw':'3', 's4':'4', 's4-hw':'4',
+    's5':'5', 's7':'7', 'formula':'附', 'tips':'技'
+  };
+
+  document.querySelectorAll('.section').forEach(function(sec) {
+    var cn = chap[sec.id]; if (!cn) return;
+    var h3c = 0, h4c = 0;
+    Array.from(sec.children).forEach(function(el) {
+      if (el.tagName === 'H3') {
+        h3c++; h4c = 0;
+        if (el.getAttribute('data-num')) return;
+        el.setAttribute('data-num', '1');
+        var t = el.textContent;
+        // Strip manual numbering: "1.1 ", "一、", "第X章 ", etc.
+        t = t.replace(/^\d+\.\d+(\.\d+)?\s+/,'').replace(/^[一二三四五六七八九十]+[、．.]\s*/,'').replace(/^第[一二三四五六七八九十\d]+章\s*/,'');
+        el.textContent = cn + '.' + h3c + '  ' + t;
+      } else if (el.tagName === 'H4') {
+        h4c++;
+        if (el.getAttribute('data-num')) return;
+        el.setAttribute('data-num', '1');
+        var t = el.textContent.replace(/^\d+\.\d+\.\d+\s+/,'').replace(/^\d+\.\d+\s+/,'');
+        el.textContent = cn + '.' + h3c + '.' + h4c + '  ' + t;
+      }
+    });
+  });
+
+  // Update sidebar link numbers to match
+  var sideLinks = {
+    's0':'0', 's1':'1', 's1-hw':'1', 's2':'2', 's2-hw':'2',
+    's3':'3', 's3-hw':'3', 's4':'4', 's4-hw':'4',
+    's5':'5', 's7':'7', 'formula':'附', 'tips':'技'
+  };
+  document.querySelectorAll('.sidebar-nav a').forEach(function(a) {
+    var h = a.getAttribute('href');
+    if (!h || !h.startsWith('#')) return;
+    var id = h.substring(1);
+    var num = sideLinks[id];
+    var sp = a.querySelector('.num');
+    if (sp && num) sp.textContent = num;
+  });
+})();
+
+// Sidebar toggle (mobile)
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.querySelector('.sidebar-overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.querySelector('.sidebar-overlay').classList.remove('show');
+}
+
+// Close sidebar when a link is clicked (mobile)
+document.querySelectorAll('.sidebar-nav a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    if (window.innerWidth <= 900) closeSidebar();
+  });
+});
+
+// Active section tracking via IntersectionObserver
+(function() {
+  var sections = [];
+  var links = document.querySelectorAll('.sidebar-nav a');
+  var linkMap = {};
+  links.forEach(function(a) {
+    var href = a.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      var id = href.substring(1);
+      linkMap[id] = a;
+    }
+  });
+
+  var allIds = Object.keys(linkMap);
+  allIds.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) sections.push(el);
+  });
+
+  if (sections.length === 0) return;
+
+  var observer = new IntersectionObserver(function(entries) {
+    // Find the first visible section (top-most in viewport)
+    var visible = null;
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        if (!visible || e.boundingClientRect.top < visible.boundingClientRect.top) {
+          visible = e;
+        }
+      }
+    });
+    if (visible) {
+      var id = visible.target.getAttribute('id');
+      links.forEach(function(a) { a.classList.remove('active'); });
+      if (linkMap[id]) linkMap[id].classList.add('active');
+    }
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(function(s) { observer.observe(s); });
+})();
+</script>
+
+</body>
+</html>
